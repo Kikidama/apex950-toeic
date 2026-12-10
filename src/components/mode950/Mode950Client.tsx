@@ -11,6 +11,7 @@ import {
   Flame,
   Gauge,
   Lock,
+  Pencil,
   Play,
   RotateCcw,
   ShieldCheck,
@@ -23,14 +24,19 @@ import type { OptionKey } from "@/lib/schemas";
 import type { SerializedQuestion } from "@/lib/serializers";
 import type { CategoryReadiness } from "@/lib/toeic/adaptive";
 import { getCategoryLabel, getCategoryShortLabel, getTrapLabel } from "@/lib/toeic/categories";
+import { getTargetProfile, type TargetProfile } from "@/lib/toeic/target-profile";
+import { subscribeLocalState } from "@/lib/client-store/storage";
+import { TargetGoalModal } from "@/components/TargetGoalModal";
 
 interface Mode950Overview {
   config: { minAttempts: number; threshold: number };
+  targetProfile?: TargetProfile;
   readiness: CategoryReadiness[];
   unlockedCount: number;
   weaknessCount: number;
   trainingPart5: number;
   training900Plus: number;
+  trainingTargetBand?: number;
   remainingReservedMocks: number;
   trainingAvailableTotal: number;
   recentDrills: Array<{
@@ -58,9 +64,11 @@ export function Mode950Client() {
   const [phase, setPhase] = useState<"hub" | "running" | "summary">("hub");
   const [launching, setLaunching] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [goalModalOpen, setGoalModalOpen] = useState(false);
 
   const [drillLimit, setDrillLimit] = useState(10);
   const [speedSecPerQ, setSpeedSecPerQ] = useState(20);
+  const lastTargetScoreRef = useRef<number | null>(null);
 
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [drillType, setDrillType] = useState<"ADAPTIVE_950" | "SPEED_DRILL" | "WEAKNESS_DRILL">(
@@ -81,6 +89,11 @@ export function Mode950Client() {
       const res = await apiFetch("/api/mode-950");
       const json = (await res.json()) as Mode950Overview;
       setOverview(json);
+      const nextTarget = json.targetProfile?.targetScore ?? 950;
+      if (lastTargetScoreRef.current !== nextTarget) {
+        lastTargetScoreRef.current = nextTarget;
+        setSpeedSecPerQ(json.targetProfile?.part5TargetSec ?? 20);
+      }
     } finally {
       setLoadingOverview(false);
     }
@@ -88,7 +101,14 @@ export function Mode950Client() {
 
   useEffect(() => {
     void loadOverview();
+    return subscribeLocalState(() => {
+      void loadOverview();
+    });
   }, [loadOverview]);
+
+  const tp = overview?.targetProfile ?? getTargetProfile(950);
+  const thresholdPct = tp.adaptiveThresholdPct;
+  const minAttempts = overview?.config.minAttempts ?? 10;
 
   const currentQ = questions[currentIndex];
   const currentAtt = currentQ ? attempts[currentQ.id] : undefined;
@@ -218,26 +238,35 @@ export function Mode950Client() {
   if (phase === "hub") {
     return (
       <div className="space-y-6">
-        {/* Bandeau de transparence sur l'isolation du stock */}
+        {/* Bandeau de transparence sur l'objectif cible et l'isolation du stock */}
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white px-5 py-3.5 text-xs shadow-xs dark:border-slate-800 dark:bg-[#111827]">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-50 px-2.5 py-1 font-semibold text-indigo-700 border border-indigo-200 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30">
               <Target className="h-3.5 w-3.5" />
-              Seuil adaptatif : ≥ {overview?.config.minAttempts ?? 10} tentatives & ≥{" "}
-              {Math.round((overview?.config.threshold ?? 0.85) * 100)} % → Palier 900–950
+              Seuil Objectif {tp.targetScore} : ≥ {minAttempts} tentatives & ≥ {thresholdPct} % → Palier{" "}
+              {tp.tierRangeLabel}
             </span>
+            <button
+              type="button"
+              onClick={() => setGoalModalOpen(true)}
+              className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50/70 px-2.5 py-1 font-semibold text-blue-700 hover:bg-blue-100 transition dark:border-blue-500/30 dark:bg-blue-500/15 dark:text-blue-300"
+            >
+              <Pencil className="h-3 w-3" />
+              <span>Modifier l&apos;objectif</span>
+            </button>
             <span className="rounded-lg bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-700 border border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30">
               <ShieldCheck className="inline h-3.5 w-3.5 mr-1" />
-              3 tests blancs réservés protégés (jamais utilisés ici)
+              3 tests blancs réservés protégés
             </span>
           </div>
           <span className="font-mono text-slate-500">
             Pool entraînement Part 5 : <strong>{overview?.trainingPart5 ?? "…"}</strong> q. (dont{" "}
-            <strong>{overview?.training900Plus ?? "…"}</strong> niv. 900+)
+            <strong>{overview?.trainingTargetBand ?? overview?.training900Plus ?? "…"}</strong> au palier{" "}
+            {tp.tierRangeLabel})
           </span>
         </div>
 
-        {/* Sélecteur de taille de série */}
+        {/* Sélecteur de taille de série et cadence */}
         <div className="flex flex-wrap items-center gap-4 text-xs">
           <div className="flex items-center gap-2">
             <span className="font-bold text-slate-500 uppercase tracking-wider">Taille série :</span>
@@ -256,22 +285,22 @@ export function Mode950Client() {
               </button>
             ))}
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="font-bold text-slate-500 uppercase tracking-wider">
               Cadence Speed Drill :
             </span>
-            {[15, 20, 25].map((s) => (
+            {[15, 20, 22, 25, 30].map((s) => (
               <button
                 key={s}
                 type="button"
                 onClick={() => setSpeedSecPerQ(s)}
-                className={`rounded-lg border px-3 py-1 font-mono font-bold ${
+                className={`rounded-lg border px-2.5 py-1 font-mono font-bold ${
                   speedSecPerQ === s
                     ? "border-amber-500 bg-amber-500 text-white"
                     : "border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                 }`}
               >
-                {s} s/q
+                {s} s/q{s === tp.part5TargetSec ? " ★" : ""}
               </button>
             ))}
           </div>
@@ -283,19 +312,21 @@ export function Mode950Client() {
           </div>
         )}
 
-        {/* 3 Modes Objectif 950 */}
+        {/* 3 Modes adaptatifs */}
         <div className="grid gap-5 md:grid-cols-3">
-          {/* 1. Parcours adaptatif */}
           <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-[#111827] flex flex-col justify-between space-y-5">
             <div className="space-y-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 border border-blue-200 dark:bg-blue-500/15 dark:text-blue-400 dark:border-blue-500/30">
                 <Target className="h-5 w-5" />
               </div>
               <h2 className="text-base font-bold text-slate-900 dark:text-white">
-                Parcours adaptatif Objectif 950
+                Parcours adaptatif Objectif {tp.targetScore}
               </h2>
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Sélectionne automatiquement des questions calibrées selon ton palier par catégorie : consolidation 750 tant que le seuil n&apos;est pas atteint, bascule automatique sur <strong>900–950</strong> dès ≥ 10 tentatives et ≥ 85 %.
+                Sélectionne automatiquement des questions calibrées selon ton palier par catégorie : consolidation{" "}
+                <strong>{tp.consolidatingDiffMin === tp.consolidatingDiffMax ? tp.consolidatingDiffMin : `${tp.consolidatingDiffMin}–${tp.consolidatingDiffMax}`}</strong>{" "}
+                tant que le seuil n&apos;est pas atteint, bascule automatique sur{" "}
+                <strong>{tp.tierRangeLabel}</strong> dès ≥ {minAttempts} tentatives et ≥ {thresholdPct} %.
               </p>
             </div>
             <button
@@ -309,7 +340,6 @@ export function Mode950Client() {
             </button>
           </div>
 
-          {/* 2. Speed Drill */}
           <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-[#111827] flex flex-col justify-between space-y-5">
             <div className="space-y-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 border border-amber-200 dark:bg-amber-500/15 dark:text-amber-400 dark:border-amber-500/30">
@@ -319,7 +349,8 @@ export function Mode950Client() {
                 Drill de vitesse Part 5 ({speedSecPerQ} s/q)
               </h2>
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Pour viser 950, la Part 5 doit se boucler en <strong>≤ 10 minutes</strong> (20 s max par question) afin de garder 55 min pour la Part 7. Compte à rebours strict par question avec suivi du rythme moyen.
+                Pour viser <strong>{tp.targetScore}</strong>, boucle la Part 5 en{" "}
+                <strong>≤ {tp.part5TotalMinutes} minutes</strong> ({tp.part5TargetSec} s max par question) afin de sécuriser ton temps sur la Part 7. Questions calibrées jusqu&apos;au niveau {tp.unlockedDiffMax}.
               </p>
             </div>
             <button
@@ -333,17 +364,17 @@ export function Mode950Client() {
             </button>
           </div>
 
-          {/* 3. Pièges 950 & Faiblesses */}
           <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-[#111827] flex flex-col justify-between space-y-5">
             <div className="space-y-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-rose-50 text-rose-600 border border-rose-200 dark:bg-rose-500/15 dark:text-rose-400 dark:border-rose-500/30">
                 <Flame className="h-5 w-5" />
               </div>
               <h2 className="text-base font-bold text-slate-900 dark:text-white">
-                Pièges 950 & Faiblesses ciblées
+                Pièges {tp.tierRangeLabel} & Faiblesses ciblées
               </h2>
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Cible en priorité tes catégories &lt; 85 % (dès ≥ 5 tentatives) ou les pièges avancés 900–950 (collocations, inversions, subjonctif mandatif, préposition vs conjonction). Chaque erreur alimente ton deck SM-2.
+                Cible en priorité tes catégories &lt; {thresholdPct} % (dès ≥ 5 tentatives) ou les pièges du palier{" "}
+                <strong>{tp.tierRangeLabel}</strong>. Chaque erreur alimente automatiquement ton deck SM-2.
               </p>
             </div>
             <button
@@ -363,14 +394,14 @@ export function Mode950Client() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                Paliers adaptatifs par catégorie
+                Paliers adaptatifs par catégorie (Objectif {tp.targetScore})
               </h3>
               <p className="text-xs text-slate-500">
-                Chaque catégorie débloque le palier 900–950 dès 10 tentatives et ≥ 85 % de précision récente.
+                Chaque catégorie débloque le palier {tp.tierRangeLabel} dès {minAttempts} tentatives et ≥ {thresholdPct} % de précision récente.
               </p>
             </div>
             <span className="font-mono text-xs font-semibold text-blue-700 dark:text-blue-300">
-              {overview?.unlockedCount ?? 0} catégorie(s) débloquée(s) 900–950
+              {overview?.unlockedCount ?? 0} catégorie(s) au palier {tp.tierRangeLabel}
             </span>
           </div>
 
@@ -423,7 +454,7 @@ export function Mode950Client() {
                         ) : (
                           <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                             <Lock className="h-3 w-3" />
-                            Calibration ({r.totalAttempts}/10)
+                            Calibration ({r.totalAttempts}/{minAttempts})
                           </span>
                         )}
                       </td>
@@ -434,6 +465,13 @@ export function Mode950Client() {
             </div>
           )}
         </section>
+
+        {goalModalOpen && (
+          <TargetGoalModal
+            currentScore={tp.targetScore}
+            onClose={() => setGoalModalOpen(false)}
+          />
+        )}
       </div>
     );
   }
@@ -449,8 +487,8 @@ export function Mode950Client() {
                 {drillType === "SPEED_DRILL"
                   ? "Bilan Drill Vitesse"
                   : drillType === "WEAKNESS_DRILL"
-                    ? "Bilan Pièges & Faiblesses"
-                    : "Bilan Parcours adaptatif 950"}
+                    ? `Bilan Pièges ${tp.tierRangeLabel} & Faiblesses`
+                    : `Bilan Parcours adaptatif Objectif ${tp.targetScore}`}
               </span>
               <h1 className="mt-2 text-3xl font-extrabold font-mono text-slate-900 dark:text-white">
                 {summary.accuracyPct} %{" "}
@@ -488,7 +526,7 @@ export function Mode950Client() {
               className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              <span>Retour Objectif 950</span>
+              <span>Retour Objectif {tp.targetScore}</span>
             </button>
             <Link
               href="/srs"
@@ -590,7 +628,6 @@ export function Mode950Client() {
         </div>
       </div>
 
-      {/* Barre de vitesse en Speed Drill */}
       {drillType === "SPEED_DRILL" && (
         <div className="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
           <div

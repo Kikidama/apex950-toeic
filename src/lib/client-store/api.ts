@@ -20,10 +20,10 @@ import {
   type ReservedMockSlot,
 } from "@/lib/toeic/mock-exam";
 import {
-  computeAdaptiveLevel,
   estimateTotalScore,
   recalculateObservedDifficulty,
 } from "@/lib/toeic/scoring";
+import { getTargetProfile } from "@/lib/toeic/target-profile";
 import { loadStaticBank, type StaticBank } from "./bank";
 import {
   genLocalId,
@@ -927,12 +927,22 @@ export async function apiFetch(input: string, init?: RequestInit): Promise<Respo
               recentCatAttempts.length
             : parsed.timeSpentSec;
 
-        const adaptiveLevel = computeAdaptiveLevel({
-          totalAttempts: totalCatAttempts,
-          recentAccuracy,
-          threshold: draft.profile.adaptiveThreshold,
-          minAttempts: draft.profile.adaptiveMinAttempts,
-        });
+        const tp = getTargetProfile(draft.profile.targetScore);
+        const readiness = evaluateCategoryReadiness(
+          {
+            category: cat,
+            part: mergedQ.part,
+            totalAttempts: totalCatAttempts,
+            recentAccuracy,
+            avgTimeSec,
+          },
+          {
+            minAttempts: draft.profile.adaptiveMinAttempts,
+            threshold: tp.adaptiveThreshold,
+            targetScore: tp.targetScore,
+          }
+        );
+        const adaptiveLevel = readiness.adaptiveLevel;
 
         const categoryPerf = {
           category: cat,
@@ -1190,8 +1200,9 @@ export async function apiFetch(input: string, init?: RequestInit): Promise<Respo
     // ==================== /api/mode-950 ====================
     if (pathname === "/api/mode-950" && method === "GET") {
       const state = readLocalState();
+      const targetProfile = getTargetProfile(state.profile.targetScore);
       const minAttempts = state.profile.adaptiveMinAttempts;
-      const threshold = state.profile.adaptiveThreshold;
+      const threshold = targetProfile.adaptiveThreshold;
 
       const catList = Object.values(state.categoryStats).sort((a, b) =>
         b.totalAttempts !== a.totalAttempts
@@ -1208,7 +1219,7 @@ export async function apiFetch(input: string, init?: RequestInit): Promise<Respo
             recentAccuracy: c.recentAccuracy,
             avgTimeSec: c.avgTimeSec,
           },
-          { minAttempts, threshold }
+          { minAttempts, threshold, targetScore: targetProfile.targetScore }
         )
       );
 
@@ -1222,6 +1233,12 @@ export async function apiFetch(input: string, init?: RequestInit): Promise<Respo
             q.isVerified
         );
 
+      const trainingTargetBand = trainingP5List.filter(
+        (q) =>
+          q.difficulty >= targetProfile.unlockedDiffMin &&
+          q.difficulty <= targetProfile.unlockedDiffMax
+      ).length;
+
       const mockAvailability = getAvailabilityFromState(bank, state);
       const recentDrills = state.sessions
         .filter(
@@ -1234,6 +1251,7 @@ export async function apiFetch(input: string, init?: RequestInit): Promise<Respo
 
       return jsonRes({
         config: { minAttempts, threshold },
+        targetProfile,
         readiness,
         unlockedCount: readiness.filter((r) => r.status === "UNLOCKED_950").length,
         weaknessCount: readiness.filter(
@@ -1241,6 +1259,7 @@ export async function apiFetch(input: string, init?: RequestInit): Promise<Respo
         ).length,
         trainingPart5: trainingP5List.length,
         training900Plus: trainingP5List.filter((q) => q.difficulty >= 900).length,
+        trainingTargetBand,
         remainingReservedMocks: mockAvailability.remainingReservedMocks,
         trainingAvailableTotal: mockAvailability.trainingAvailableTotal,
         recentDrills,
@@ -1250,6 +1269,7 @@ export async function apiFetch(input: string, init?: RequestInit): Promise<Respo
     if (pathname === "/api/mode-950" && method === "POST") {
       const parsed = LaunchDrillSchema.parse(parseBody(init));
       const state = readLocalState();
+      const targetProfile = getTargetProfile(state.profile.targetScore);
       const candidates = bank.questions
         .map((q) => mergeQuestion(q, state))
         .filter(
@@ -1268,7 +1288,7 @@ export async function apiFetch(input: string, init?: RequestInit): Promise<Respo
       }
 
       const minAttempts = state.profile.adaptiveMinAttempts;
-      const threshold = state.profile.adaptiveThreshold;
+      const threshold = targetProfile.adaptiveThreshold;
       const readinessMap = new Map<string, CategoryReadiness>();
       for (const c of Object.values(state.categoryStats)) {
         readinessMap.set(
@@ -1281,7 +1301,7 @@ export async function apiFetch(input: string, init?: RequestInit): Promise<Respo
               recentAccuracy: c.recentAccuracy,
               avgTimeSec: c.avgTimeSec,
             },
-            { minAttempts, threshold }
+            { minAttempts, threshold, targetScore: targetProfile.targetScore }
           )
         );
       }
@@ -1292,7 +1312,12 @@ export async function apiFetch(input: string, init?: RequestInit): Promise<Respo
 
       if (parsed.drillType === "SPEED_DRILL") {
         sessionMode = "SPEED_DRILL";
-        const sorted = [...candidates].sort((a, b) => a.attemptCount - b.attemptCount);
+        // Privilégie un mix réaliste aligné sur l'objectif cible (évite de saturer en 950 pour un objectif 650)
+        const aligned = candidates.filter(
+          (q) => q.effectiveDifficulty <= targetProfile.unlockedDiffMax
+        );
+        const basePool = aligned.length >= parsed.limit ? aligned : candidates;
+        const sorted = [...basePool].sort((a, b) => a.attemptCount - b.attemptCount);
         const pool = shuffle(sorted.slice(0, Math.min(sorted.length, parsed.limit * 2)));
         selected = pool.slice(0, Math.min(parsed.limit, pool.length));
         title = `Drill Vitesse Part 5 (${selected.length} q. · ${parsed.secondsPerQuestion} s/q)`;
@@ -1306,17 +1331,33 @@ export async function apiFetch(input: string, init?: RequestInit): Promise<Respo
         const weakPool =
           weakCats.size > 0
             ? candidates.filter((q) => weakCats.has(q.category))
-            : candidates.filter((q) => q.effectiveDifficulty >= 900);
+            : candidates.filter(
+                (q) =>
+                  q.effectiveDifficulty >= targetProfile.unlockedDiffMin &&
+                  q.effectiveDifficulty <= targetProfile.unlockedDiffMax
+              );
         const source = weakPool.length >= 5 ? weakPool : candidates;
-        selected = selectAdaptiveCandidates(source, readinessMap, parsed.limit, true);
+        selected = selectAdaptiveCandidates(
+          source,
+          readinessMap,
+          parsed.limit,
+          true,
+          targetProfile.targetScore
+        );
         title =
           weakCats.size > 0
             ? `Drill Faiblesses ciblées (${selected.length} q.)`
-            : `Drill Pièges 900–950 (${selected.length} q.)`;
+            : `Drill Pièges ${targetProfile.tierRangeLabel} (${selected.length} q.)`;
       } else {
         sessionMode = "MODE_950";
-        selected = selectAdaptiveCandidates(candidates, readinessMap, parsed.limit, true);
-        title = `Parcours adaptatif Objectif 950 (${selected.length} q.)`;
+        selected = selectAdaptiveCandidates(
+          candidates,
+          readinessMap,
+          parsed.limit,
+          true,
+          targetProfile.targetScore
+        );
+        title = `Parcours adaptatif Objectif ${targetProfile.targetScore} (${selected.length} q.)`;
       }
 
       const session = makeNewSession({

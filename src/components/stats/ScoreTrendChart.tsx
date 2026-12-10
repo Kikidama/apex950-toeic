@@ -70,8 +70,13 @@ export function ScoreTrendChart({
     <div className="space-y-2">
       <div className="w-full overflow-x-auto">
         <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-auto min-w-[460px]">
-          {/* Lignes de grille horizontales */}
-          {[400, 600, 800, targetScore].map((tick) => {
+          {/* Lignes de grille horizontales (sans doublon ni chevauchement avec l'objectif) */}
+          {[
+            ...[400, 600, 800].filter((t) => Math.abs(t - targetScore) >= 35),
+            targetScore,
+          ]
+            .sort((a, b) => a - b)
+            .map((tick) => {
             const y = toY(tick);
             const isTarget = tick === targetScore;
             return (

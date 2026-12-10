@@ -2,7 +2,9 @@
 import { apiFetch } from "@/lib/client-store/api";
 
 import { useEffect, useState } from "react";
-import { Check, Lightbulb, Plus, Search, Volume2 } from "lucide-react";
+import { Check, Lightbulb, Plus, Search, Target, Volume2 } from "lucide-react";
+import { useBankAndState } from "@/lib/client-store/useBankAndState";
+import { getTargetProfile } from "@/lib/toeic/target-profile";
 
 interface VocabItem {
   id: string;
@@ -30,6 +32,8 @@ const THEMES = [
 ];
 
 export function VocabularyClient() {
+  const { state } = useBankAndState();
+  const targetProfile = getTargetProfile(state.profile.targetScore);
   const [words, setWords] = useState<VocabItem[]>([]);
   const [theme, setTheme] = useState("ALL");
   const [level, setLevel] = useState("ALL");
@@ -142,8 +146,29 @@ export function VocabularyClient() {
           <option value="ALL">Tous niveaux</option>
           <option value="700">Essentiel (700)</option>
           <option value="850">Avancé (850)</option>
-          <option value="950">Objectif 950</option>
+          <option value="950">Expert (950)</option>
         </select>
+
+        <button
+          type="button"
+          onClick={() =>
+            setLevel((cur) =>
+              cur === String(targetProfile.recommendedVocabLevel)
+                ? "ALL"
+                : String(targetProfile.recommendedVocabLevel)
+            )
+          }
+          className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+            level === String(targetProfile.recommendedVocabLevel)
+              ? "border-blue-600 bg-blue-50 text-blue-700 dark:bg-blue-500/20 dark:text-blue-200"
+              : "border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+          }`}
+        >
+          <Target className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+          <span>
+            Prioritaire Objectif {targetProfile.targetScore} (niv. {targetProfile.recommendedVocabLevel})
+          </span>
+        </button>
 
         <button
           type="button"

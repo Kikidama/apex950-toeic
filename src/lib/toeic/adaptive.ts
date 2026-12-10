@@ -1,4 +1,5 @@
 import type { DifficultyLevel } from "@/lib/schemas";
+import { getTargetProfile } from "./target-profile";
 
 export type AdaptiveStatus = "CALIBRATING" | "CONSOLIDATING" | "UNLOCKED_950";
 
@@ -12,6 +13,7 @@ export interface CategoryReadiness {
   status: AdaptiveStatus;
   attemptsRemainingToQualify: number;
   targetDifficultyMin: DifficultyLevel;
+  targetDifficultyMax: DifficultyLevel;
 }
 
 export function evaluateCategoryReadiness(
@@ -22,38 +24,50 @@ export function evaluateCategoryReadiness(
     recentAccuracy: number;
     avgTimeSec: number;
   },
-  config: { minAttempts?: number; threshold?: number } = {}
+  config: { minAttempts?: number; threshold?: number; targetScore?: number } = {}
 ): CategoryReadiness {
+  const profile = getTargetProfile(config.targetScore ?? 950);
   const minAttempts = config.minAttempts ?? 10;
-  const threshold = config.threshold ?? 0.85;
+  const threshold = config.threshold ?? profile.adaptiveThreshold;
 
   if (input.totalAttempts < minAttempts) {
     return {
       ...input,
-      adaptiveLevel: 750,
+      adaptiveLevel: profile.consolidatingDiffMin,
       status: "CALIBRATING",
       attemptsRemainingToQualify: minAttempts - input.totalAttempts,
-      targetDifficultyMin: 750,
+      targetDifficultyMin: profile.consolidatingDiffMin,
+      targetDifficultyMax: profile.consolidatingDiffMax,
     };
   }
 
   if (input.recentAccuracy >= threshold) {
-    const level: DifficultyLevel = input.recentAccuracy >= 0.93 ? 950 : 900;
+    const level: DifficultyLevel =
+      profile.unlockedDiffMax >= 950 && input.recentAccuracy >= 0.93
+        ? 950
+        : profile.unlockedDiffMin;
     return {
       ...input,
       adaptiveLevel: level,
       status: "UNLOCKED_950",
       attemptsRemainingToQualify: 0,
-      targetDifficultyMin: 900,
+      targetDifficultyMin: profile.unlockedDiffMin,
+      targetDifficultyMax: profile.unlockedDiffMax,
     };
   }
 
+  const fallbackLevel: DifficultyLevel =
+    input.recentAccuracy < Math.max(0.5, threshold - 0.2)
+      ? 600
+      : profile.consolidatingDiffMin;
+
   return {
     ...input,
-    adaptiveLevel: input.recentAccuracy < 0.65 ? 600 : 750,
+    adaptiveLevel: fallbackLevel,
     status: "CONSOLIDATING",
     attemptsRemainingToQualify: 0,
-    targetDifficultyMin: input.recentAccuracy < 0.65 ? 600 : 750,
+    targetDifficultyMin: fallbackLevel,
+    targetDifficultyMax: profile.consolidatingDiffMax,
   };
 }
 
@@ -67,33 +81,49 @@ export interface AdaptiveCandidate {
 
 /**
  * Sélectionne les meilleures questions d'entraînement (hors tests blancs réservés)
- * adaptées au palier de chaque catégorie.
+ * adaptées au palier de chaque catégorie et à l'objectif cible de l'utilisateur.
  */
 export function selectAdaptiveCandidates<T extends AdaptiveCandidate>(
   candidates: T[],
   readinessByCategory: Map<string, CategoryReadiness>,
   limit: number,
-  preferHighLevelWhenEmpty = true
+  preferHighLevelWhenEmpty = true,
+  targetScore = 950
 ): T[] {
+  const profile = getTargetProfile(targetScore);
+
   const scored = candidates.map((q) => {
     const effDiff = q.observedDifficulty ?? q.difficulty;
     const cat = readinessByCategory.get(q.category);
     let fitScore = 0;
 
     if (cat?.status === "UNLOCKED_950") {
-      fitScore = effDiff >= 900 ? 100 : 20;
+      fitScore =
+        effDiff >= cat.targetDifficultyMin && effDiff <= cat.targetDifficultyMax
+          ? 100
+          : effDiff >= cat.targetDifficultyMin
+            ? 85
+            : 25;
     } else if (cat?.status === "CONSOLIDATING") {
-      fitScore = effDiff >= 750 && effDiff <= 900 ? 95 : 40;
+      fitScore =
+        effDiff >= cat.targetDifficultyMin && effDiff <= cat.targetDifficultyMax
+          ? 95
+          : 40;
     } else if (cat?.status === "CALIBRATING") {
-      fitScore = effDiff >= 750 ? 85 : 60;
+      fitScore =
+        effDiff >= cat.targetDifficultyMin && effDiff <= cat.targetDifficultyMax
+          ? 85
+          : 55;
     } else {
-      // Aucune historique encore sur la catégorie
-      fitScore = preferHighLevelWhenEmpty ? (effDiff >= 900 ? 90 : 50) : 70;
+      // Aucun historique encore sur la catégorie : aligné sur l'objectif cible
+      const minPref = preferHighLevelWhenEmpty
+        ? profile.unlockedDiffMin
+        : profile.consolidatingDiffMin;
+      const maxPref = profile.unlockedDiffMax;
+      fitScore = effDiff >= minPref && effDiff <= maxPref ? 90 : effDiff <= maxPref ? 65 : 35;
     }
 
-    // Favorise les questions jamais ou peu vues
     const freshnessBonus = Math.max(0, 30 - q.attemptCount * 8);
-    // Léger bruit déterministe/aléatoire pour la variété
     const jitter = Math.random() * 12;
 
     return { q, score: fitScore + freshnessBonus + jitter };

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import {
   ArrowRight,
   BookOpen,
@@ -9,18 +9,27 @@ import {
   ClipboardCheck,
   Clock,
   Info,
+  Pencil,
   Sparkles,
   Target,
 } from "lucide-react";
 import { getCategoryLabel } from "@/lib/toeic/categories";
+import { getTargetProfile } from "@/lib/toeic/target-profile";
 import { useBankAndState } from "@/lib/client-store/useBankAndState";
 import { getAvailabilityFromState } from "@/lib/client-store/api";
+import { TargetGoalModal } from "@/components/TargetGoalModal";
 
 export default function DashboardPage() {
   const { bank, state, ready } = useBankAndState();
+  const [goalModalOpen, setGoalModalOpen] = useState(false);
+
+  const targetProfile = useMemo(
+    () => getTargetProfile(state.profile.targetScore),
+    [state.profile.targetScore]
+  );
 
   const metrics = useMemo(() => {
-    const targetScore = state.profile.targetScore ?? 950;
+    const targetScore = targetProfile.targetScore;
     const latestScoredSession =
       [...state.sessions]
         .filter(
@@ -70,7 +79,7 @@ export default function DashboardPage() {
 
     const weakestCategory =
       Object.values(state.categoryStats)
-        .filter((c) => c.totalAttempts >= 5)
+        .filter((c) => c.totalAttempts >= 5 && c.recentAccuracy < targetProfile.adaptiveThreshold)
         .sort((a, b) =>
           a.recentAccuracy !== b.recentAccuracy
             ? a.recentAccuracy - b.recentAccuracy
@@ -111,7 +120,7 @@ export default function DashboardPage() {
       mockAvailability,
       srsDueCount,
     };
-  }, [bank, state]);
+  }, [bank, state, targetProfile]);
 
   const centralScore = metrics.latestScoredSession?.totalScore ?? null;
   const gaugeRatio = centralScore ? Math.min(1, centralScore / metrics.targetScore) : 0;
@@ -174,7 +183,7 @@ export default function DashboardPage() {
         </Link>
       </section>
 
-      {/* Ligne 1 : Progression vers 950 (Jauge) + Dernier score L/R */}
+      {/* Ligne 1 : Progression vers l'objectif cible (Jauge) + Dernier score L/R */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div className="lg:col-span-2 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-[#111827] flex flex-col sm:flex-row items-center gap-6">
           <div className="relative h-32 w-32 shrink-0">
@@ -229,7 +238,7 @@ export default function DashboardPage() {
                 </div>
                 <h2 className="text-lg font-bold text-slate-900 dark:text-white">
                   {centralScore && centralScore >= metrics.targetScore
-                    ? "Objectif 950 atteint !"
+                    ? `Objectif ${metrics.targetScore} atteint !`
                     : `Plus que ~${Math.max(0, metrics.targetScore - (centralScore ?? 0))} points pour sécuriser ${metrics.targetScore}`}
                 </h2>
                 <p className="text-sm text-slate-600 dark:text-slate-400">
@@ -237,31 +246,36 @@ export default function DashboardPage() {
                   {metrics.latestScoredSession.mode === "FULL_MOCK"
                     ? "test blanc complet"
                     : "test diagnostic (indicatif)"}
-                  . ETS ne publie pas de table de conversion officielle.
+                  . Palier adapté : <strong>{targetProfile.tierRangeLabel}</strong> (seuil ≥ {targetProfile.adaptiveThresholdPct} %).
                 </p>
               </>
             ) : (
               <>
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                  <Info className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
-                  Aucun score /990 calculé
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                    <Info className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+                    Objectif : {metrics.targetScore}/990 ({targetProfile.cefr} · {targetProfile.tierName})
+                  </span>
                 </div>
                 <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-                  Fais ton diagnostic pour estimer ton score /990
+                  Fais ton diagnostic pour situer ton niveau face à {metrics.targetScore}
                 </h2>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Ta progression est sauvegardée automatiquement et de façon privée dans ton navigateur (utilise <strong>Exporter / Importer</strong> pour la transférer sur un autre appareil).
+                  Parcours calibré pour <strong>{metrics.targetScore}/990</strong> (palier{" "}
+                  <strong className="font-mono">{targetProfile.tierRangeLabel}</strong>, seuil{" "}
+                  <strong className="font-mono">{targetProfile.adaptiveThresholdPct} %</strong>, cadence Part 5{" "}
+                  <strong className="font-mono">≤ {targetProfile.part5TargetSec} s</strong>). Progression sauvegardée localement dans ton navigateur.
                 </p>
               </>
             )}
 
-            <div className="pt-1 flex flex-wrap justify-center sm:justify-start gap-2.5">
+            <div className="pt-1 flex flex-wrap justify-center sm:justify-start gap-2">
               {!metrics.latestScoredSession ? (
                 <Link
                   href="/exam/diagnostic"
                   className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-blue-700 transition"
                 >
-                  <span>Faire le Diagnostic complet (40 q.)</span>
+                  <span>Faire le Diagnostic (40 q.)</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               ) : (
@@ -273,9 +287,17 @@ export default function DashboardPage() {
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               )}
+              <button
+                type="button"
+                onClick={() => setGoalModalOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50/70 px-3.5 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-100 transition dark:border-blue-500/30 dark:bg-blue-500/15 dark:text-blue-300"
+              >
+                <Pencil className="h-3.5 w-3.5" />
+                <span>Modifier mon objectif ({metrics.targetScore})</span>
+              </button>
               <Link
                 href="/practice"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:text-blue-700 transition dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:text-blue-700 transition dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
               >
                 Voir les 7 parties
               </Link>
@@ -350,7 +372,7 @@ export default function DashboardPage() {
               <strong className="font-mono text-slate-800 dark:text-slate-200">
                 {metrics.part5AvgSec !== null ? `${metrics.part5AvgSec}s` : "—"}
               </strong>{" "}
-              · P7 :{" "}
+              <span className="opacity-70">(≤{targetProfile.part5TargetSec}s)</span> · P7 :{" "}
               <strong className="font-mono text-slate-800 dark:text-slate-200">
                 {metrics.part7AvgSec !== null ? `${metrics.part7AvgSec}s` : "—"}
               </strong>
@@ -378,7 +400,7 @@ export default function DashboardPage() {
               </span>
             </div>
             <h3 className="text-base font-bold text-slate-900 dark:text-white">
-              Part 5 — Phrases à compléter (cible &lt; 20 s)
+              Part 5 — Phrases à compléter (cible ≤ {targetProfile.part5TargetSec} s)
             </h3>
             <p className="text-sm text-slate-600 dark:text-slate-400">
               {metrics.part5TotalAttempts > 0
@@ -421,15 +443,15 @@ export default function DashboardPage() {
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-                Recommandé pour toi
+                Recommandé pour Objectif {metrics.targetScore}
               </span>
               {metrics.weakestCategory ? (
                 <span className="rounded-full bg-rose-50 px-2.5 py-0.5 text-[11px] font-semibold text-rose-700 border border-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30">
-                  Priorité détectée
+                  Sous le seuil ({targetProfile.adaptiveThresholdPct} %)
                 </span>
               ) : (
                 <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                  En attente de données
+                  Palier {targetProfile.tierRangeLabel}
                 </span>
               )}
             </div>
@@ -444,7 +466,7 @@ export default function DashboardPage() {
                   <strong className="font-mono text-rose-600 dark:text-rose-400">
                     {Math.round(metrics.weakestCategory.recentAccuracy * 100)} %
                   </strong>{" "}
-                  sur {metrics.weakestCategory.totalAttempts} tentative
+                  (cible ≥ {targetProfile.adaptiveThresholdPct} %) sur {metrics.weakestCategory.totalAttempts} tentative
                   {metrics.weakestCategory.totalAttempts > 1 ? "s" : ""}.
                 </p>
               </>
@@ -454,7 +476,7 @@ export default function DashboardPage() {
                   Calibration initiale requise
                 </h3>
                 <p className="text-sm text-slate-600 dark:text-slate-400">
-                  Réponds à au moins 5 questions d&apos;une même catégorie (en Part 5 ou au diagnostic) pour activer les recommandations ciblées.
+                  Réponds à au moins 5 questions d&apos;une même catégorie pour activer les recommandations ciblées vers ton objectif <strong>{metrics.targetScore}</strong>.
                 </p>
               </>
             )}
@@ -464,7 +486,7 @@ export default function DashboardPage() {
             href={
               metrics.weakestCategory
                 ? `/practice/5?category=${encodeURIComponent(metrics.weakestCategory.category)}&limit=10`
-                : "/practice/5?difficulty=900_PLUS&limit=10"
+                : `/practice/5?difficulty=${targetProfile.recommendedPracticeDifficulty}&limit=10`
             }
             className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-blue-600 py-2.5 text-sm font-semibold text-blue-600 hover:bg-blue-50 transition dark:border-blue-500 dark:text-blue-400 dark:hover:bg-blue-500/10"
           >
@@ -472,7 +494,7 @@ export default function DashboardPage() {
             <span>
               {metrics.weakestCategory
                 ? "Lancer le drill ciblé"
-                : "Tester les pièges niveau 900+"}
+                : targetProfile.recommendedPracticeLabel}
             </span>
           </Link>
         </div>
@@ -549,9 +571,9 @@ export default function DashboardPage() {
                   <div className="text-right">
                     <p
                       className={`font-mono font-bold ${
-                        pct >= 85
+                        pct >= targetProfile.adaptiveThresholdPct
                           ? "text-emerald-600 dark:text-emerald-400"
-                          : pct >= 65
+                          : pct >= targetProfile.adaptiveThresholdPct - 20
                             ? "text-amber-600 dark:text-amber-400"
                             : "text-rose-600 dark:text-rose-400"
                       }`}
@@ -575,6 +597,13 @@ export default function DashboardPage() {
           </div>
         )}
       </section>
+
+      {goalModalOpen && (
+        <TargetGoalModal
+          currentScore={metrics.targetScore}
+          onClose={() => setGoalModalOpen(false)}
+        />
+      )}
     </div>
   );
 }

@@ -103,7 +103,7 @@ export default function ExamHubPage() {
                 Test blanc complet (200 questions · 2 h)
               </h2>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                <strong>3 tests blancs fixes réservés (3 × 200 q.)</strong>, strictement exclus de l&apos;entraînement, du diagnostic et du mode 950.{" "}
+                <strong>3 tests blancs fixes réservés (3 × 200 q.)</strong>, strictement exclus de l&apos;entraînement, du diagnostic et du mode adaptatif (Objectif {state.profile.targetScore}).{" "}
                 <strong>Listening 45 min</strong> (1 écoute max, questions Parts 3–4 lues + 8 s) + <strong>Reading 75 min</strong>.
               </p>
             </div>

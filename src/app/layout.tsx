@@ -3,9 +3,9 @@ import { AppShell } from "@/components/AppShell";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Apex950 — Prépa TOEIC Gratuite Objectif 950/990",
+  title: "Apex TOEIC — Prépa TOEIC Gratuite (Objectif personnalisable)",
   description:
-    "Plateforme gratuite d'entraînement au TOEIC Listening & Reading (1 217 questions vérifiées, 3 tests blancs complets, 641 audios multi-accents, SRS SM-2) avec progression locale par navigateur.",
+    "Plateforme gratuite d'entraînement au TOEIC Listening & Reading (1 217 questions vérifiées, 3 tests blancs complets, 641 audios multi-accents, SRS SM-2) avec objectif cible personnalisable et progression locale par navigateur.",
 };
 
 export default function RootLayout({

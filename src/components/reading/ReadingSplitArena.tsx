@@ -25,6 +25,8 @@ import type { OptionKey } from "@/lib/schemas";
 import { getCategoryLabel, getCategoryShortLabel, getTrapLabel } from "@/lib/toeic/categories";
 import { DocumentViewer } from "./DocumentViewer";
 import { ReportModal } from "@/components/quiz/ReportModal";
+import { useBankAndState } from "@/lib/client-store/useBankAndState";
+import { getTargetProfile } from "@/lib/toeic/target-profile";
 
 interface AttemptRecord {
   questionId: string;
@@ -43,6 +45,8 @@ function groupTypeLabel(t: string) {
 }
 
 export function ReadingSplitArena({ part }: { part: 6 | 7 }) {
+  const { state: localState } = useBankAndState();
+  const targetProfile = getTargetProfile(localState.profile.targetScore);
   const [phase, setPhase] = useState<"setup" | "running" | "summary">("setup");
   const [maxGroups, setMaxGroups] = useState(part === 6 ? 4 : 3);
   const [difficulty, setDifficulty] = useState("ALL");
@@ -504,14 +508,16 @@ export function ReadingSplitArena({ part }: { part: 6 | 7 }) {
                   Temps moyen :{" "}
                   <strong
                     className={`font-mono ${
-                      part === 7 && summaryStats.avgSec > 65
+                      part === 7 && summaryStats.avgSec > targetProfile.part7TargetSec + 5
                         ? "text-amber-600"
                         : "text-emerald-600"
                     }`}
                   >
                     {summaryStats.avgSec} s/question
                   </strong>{" "}
-                  {part === 7 ? "(cible TOEIC : ≤ 60 s/q. pour 54 q. en 55 min)" : "(cible : ≤ 45 s/q.)"}
+                  {part === 7
+                    ? `(cible Objectif ${targetProfile.targetScore} : ≤ ${targetProfile.part7TargetSec} s/q.)`
+                    : "(cible : ≤ 45 s/q.)"}
                 </p>
               </div>
 

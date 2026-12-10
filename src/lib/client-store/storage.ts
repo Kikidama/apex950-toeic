@@ -7,6 +7,7 @@ import type {
 } from "@/lib/schemas";
 import type { SerializedQuestion, SerializedQuestionGroup } from "@/lib/serializers";
 import type { StaticBank, StaticBankGroup, StaticBankQuestion } from "./bank";
+import { clampTargetScore, getTargetProfile } from "@/lib/toeic/target-profile";
 
 export const STORAGE_KEY = "apex950_toeic_state_v1";
 
@@ -244,7 +245,38 @@ export function importProgressJson(rawText: string): {
 }
 
 export function resetLocalProgress(): void {
-  writeLocalState(createEmptyState());
+  const prevTarget = readLocalState().profile.targetScore;
+  const fresh = createEmptyState();
+  const tp = getTargetProfile(prevTarget);
+  fresh.profile.targetScore = tp.targetScore;
+  fresh.profile.adaptiveThreshold = tp.adaptiveThreshold;
+  writeLocalState(fresh);
+}
+
+export function setLocalTargetScore(rawTargetScore: number): LocalAppState {
+  const tp = getTargetProfile(clampTargetScore(rawTargetScore));
+  return updateLocalState((draft) => {
+    draft.profile.targetScore = tp.targetScore;
+    draft.profile.adaptiveThreshold = tp.adaptiveThreshold;
+    // Recalcule immédiatement le palier adaptatif de chaque catégorie existante
+    for (const [cat, stat] of Object.entries(draft.categoryStats)) {
+      const minAttempts = draft.profile.adaptiveMinAttempts ?? 10;
+      if (stat.totalAttempts < minAttempts) {
+        stat.adaptiveLevel = tp.consolidatingDiffMin;
+      } else if (stat.recentAccuracy >= tp.adaptiveThreshold) {
+        stat.adaptiveLevel =
+          tp.unlockedDiffMax >= 950 && stat.recentAccuracy >= 0.93
+            ? 950
+            : tp.unlockedDiffMin;
+      } else {
+        stat.adaptiveLevel =
+          stat.recentAccuracy < Math.max(0.5, tp.adaptiveThreshold - 0.2)
+            ? 600
+            : tp.consolidatingDiffMin;
+      }
+      draft.categoryStats[cat] = stat;
+    }
+  });
 }
 
 export function genLocalId(prefix: string): string {

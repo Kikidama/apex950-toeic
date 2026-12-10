@@ -8,11 +8,14 @@ import {
   BookOpen,
   Clock,
   FileText,
+  Pencil,
   RotateCcw,
   Target,
 } from "lucide-react";
 import { getCategoryLabel, PART5_CANONICAL_CATEGORIES } from "@/lib/toeic/categories";
+import { getTargetProfile } from "@/lib/toeic/target-profile";
 import { ScoreTrendChart, type ScorePoint } from "@/components/stats/ScoreTrendChart";
+import { TargetGoalModal } from "@/components/TargetGoalModal";
 import { useBankAndState } from "@/lib/client-store/useBankAndState";
 import { resetLocalProgress } from "@/lib/client-store/storage";
 
@@ -28,9 +31,14 @@ const GRAMMAR_BY_CATEGORY: Record<string, string> = {
 export default function StatsPage() {
   const { bank, state } = useBankAndState();
   const [confirmReset, setConfirmReset] = useState(false);
+  const [goalModalOpen, setGoalModalOpen] = useState(false);
+
+  const targetProfile = useMemo(
+    () => getTargetProfile(state.profile.targetScore),
+    [state.profile.targetScore]
+  );
 
   const {
-    targetScore,
     minAdaptiveAttempts,
     points,
     byPart,
@@ -38,7 +46,6 @@ export default function StatsPage() {
     statByCatId,
     totalAttempts,
   } = useMemo(() => {
-    const target = state.profile.targetScore ?? 950;
     const minAd = state.profile.adaptiveMinAttempts ?? 10;
 
     const scoredSessions = [...state.sessions]
@@ -77,11 +84,12 @@ export default function StatsPage() {
         ? a.recentAccuracy - b.recentAccuracy
         : b.totalAttempts - a.totalAttempts
     );
-    const weak = catList.filter((c) => c.totalAttempts >= 5 && c.recentAccuracy < 0.85);
+    const weak = catList.filter(
+      (c) => c.totalAttempts >= 5 && c.recentAccuracy < targetProfile.adaptiveThreshold
+    );
     const catMap = new Map(catList.map((c) => [c.category, c]));
 
     return {
-      targetScore: target,
       minAdaptiveAttempts: minAd,
       points: pts,
       byPart: partMap,
@@ -89,7 +97,9 @@ export default function StatsPage() {
       statByCatId: catMap,
       totalAttempts: state.attempts.length,
     };
-  }, [bank, state]);
+  }, [bank, state, targetProfile]);
+
+  const thresholdPct = targetProfile.adaptiveThresholdPct;
 
   return (
     <div className="space-y-6">
@@ -97,21 +107,31 @@ export default function StatsPage() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-base font-bold text-slate-900 dark:text-white">
-              Évolution du score estimé (/990)
+              Évolution du score estimé (/990) · Cible {targetProfile.targetScore}
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               Diagnostics initiaux et examens blancs complets · fourchettes conservatrices
             </p>
           </div>
-          <Link
-            href="/exam/diagnostic"
-            className="text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400"
-          >
-            Passer un diagnostic →
-          </Link>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setGoalModalOpen(true)}
+              className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50/70 px-2.5 py-1 text-xs font-semibold text-blue-700 hover:bg-blue-100 dark:border-blue-500/30 dark:bg-blue-500/15 dark:text-blue-300"
+            >
+              <Pencil className="h-3 w-3" />
+              <span>Objectif {targetProfile.targetScore}</span>
+            </button>
+            <Link
+              href="/exam/diagnostic"
+              className="text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400"
+            >
+              Passer un diagnostic →
+            </Link>
+          </div>
         </div>
 
-        <ScoreTrendChart points={points} targetScore={targetScore} />
+        <ScoreTrendChart points={points} targetScore={targetProfile.targetScore} />
       </section>
 
       <section className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-[#111827] space-y-4">
@@ -120,7 +140,7 @@ export default function StatsPage() {
             Analyse des faiblesses & prochains exercices recommandés
           </h2>
           <span className="text-[11px] font-mono text-slate-500">
-            Seuil : ≥ 5 essais / catégorie
+            Seuil Objectif {targetProfile.targetScore} : &lt; {thresholdPct} % (≥ 5 essais)
           </span>
         </div>
 
@@ -129,7 +149,7 @@ export default function StatsPage() {
             <AlertCircle className="mx-auto h-6 w-6 text-slate-400 mb-2" />
             {totalAttempts === 0
               ? "Aucune donnée pour le moment. Réalise un diagnostic ou une série Part 5."
-              : "Aucune faiblesse critique détectée (ou moins de 5 tentatives par catégorie pour l'instant)."}
+              : `Aucune catégorie sous ${thresholdPct} % (ou moins de 5 tentatives par catégorie pour l'instant).`}
           </div>
         ) : (
           <div className="grid gap-3 md:grid-cols-2">
@@ -151,7 +171,7 @@ export default function StatsPage() {
                       </span>
                     </div>
                     <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
-                      Temps moyen : <strong className="font-mono">{Math.round(w.avgTimeSec)} s</strong> · Objectif : ≥ 85 % sous 20 s
+                      Temps moyen : <strong className="font-mono">{Math.round(w.avgTimeSec)} s</strong> · Objectif : ≥ {thresholdPct} % sous {targetProfile.part5TargetSec} s
                     </p>
                   </div>
 
@@ -186,7 +206,7 @@ export default function StatsPage() {
             Précision & rythme par catégorie (Part 5)
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Passage en mode difficile (900+) après ≥ {minAdaptiveAttempts} tentatives et ≥ 85 % de réussite.
+            Déblocage du palier cible ({targetProfile.tierRangeLabel}) après ≥ {minAdaptiveAttempts} tentatives et ≥ {thresholdPct} % de réussite (cible ≤ {targetProfile.part5TargetSec} s/q).
           </p>
         </div>
 
@@ -196,7 +216,9 @@ export default function StatsPage() {
             const total = st?.totalAttempts ?? 0;
             const pct = total > 0 ? Math.round((st!.recentAccuracy ?? 0) * 100) : null;
             const avgSec = total > 0 ? Math.round(st!.avgTimeSec) : null;
-            const promoted = total >= minAdaptiveAttempts && (st?.adaptiveLevel ?? 750) >= 900;
+            const promoted =
+              total >= minAdaptiveAttempts &&
+              (st?.recentAccuracy ?? 0) >= targetProfile.adaptiveThreshold;
 
             return (
               <div
@@ -210,7 +232,7 @@ export default function StatsPage() {
                     </span>
                     {promoted ? (
                       <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 border border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30">
-                        Adaptatif {st?.adaptiveLevel}+ actif
+                        Palier {st?.adaptiveLevel ?? targetProfile.unlockedDiffMin}+ actif
                       </span>
                     ) : (
                       <span className="rounded-full bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-slate-500 dark:bg-slate-800 dark:text-slate-400">
@@ -228,9 +250,9 @@ export default function StatsPage() {
                       className={`font-bold ${
                         pct === null
                           ? "text-slate-400"
-                          : pct >= 85
+                          : pct >= thresholdPct
                             ? "text-emerald-600 dark:text-emerald-400"
-                            : pct >= 65
+                            : pct >= thresholdPct - 20
                               ? "text-amber-600 dark:text-amber-400"
                               : "text-rose-600 dark:text-rose-400"
                       }`}
@@ -252,9 +274,9 @@ export default function StatsPage() {
                     className={`h-full rounded-full transition-all ${
                       pct === null
                         ? "bg-slate-300"
-                        : pct >= 85
+                        : pct >= thresholdPct
                           ? "bg-emerald-500"
-                          : pct >= 65
+                          : pct >= thresholdPct - 20
                             ? "bg-amber-500"
                             : "bg-rose-500"
                     }`}
@@ -309,7 +331,7 @@ export default function StatsPage() {
             Réinitialiser ma progression locale
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Efface uniquement tes tentatives, sessions et cartes SRS dans ce navigateur (la banque et les 3 tests blancs restent intacts).
+            Efface uniquement tes tentatives, sessions et cartes SRS dans ce navigateur (ton objectif {targetProfile.targetScore} et les 3 tests blancs restent conservés).
           </p>
         </div>
         {confirmReset ? (
@@ -343,6 +365,13 @@ export default function StatsPage() {
           </button>
         )}
       </section>
+
+      {goalModalOpen && (
+        <TargetGoalModal
+          currentScore={targetProfile.targetScore}
+          onClose={() => setGoalModalOpen(false)}
+        />
+      )}
     </div>
   );
 }

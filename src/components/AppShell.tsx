@@ -13,6 +13,7 @@ import {
   LayoutDashboard,
   Menu,
   Moon,
+  Pencil,
   RefreshCw,
   ShieldCheck,
   SlidersHorizontal,
@@ -23,6 +24,8 @@ import {
 } from "lucide-react";
 import { useBankAndState } from "@/lib/client-store/useBankAndState";
 import { exportProgressBlob, importProgressJson } from "@/lib/client-store/storage";
+import { getTargetProfile } from "@/lib/toeic/target-profile";
+import { TargetGoalModal } from "@/components/TargetGoalModal";
 
 export interface ShellStats {
   totalQuestions: number;
@@ -40,29 +43,6 @@ export interface ShellStats {
   } | null;
 }
 
-const SIDEBAR_ITEMS = [
-  { href: "/", label: "Tableau de bord", icon: LayoutDashboard },
-  { href: "/practice", label: "Entraînement", icon: BookOpen },
-  { href: "/exam", label: "Examens blancs", icon: ClipboardCheck },
-  { href: "/mode-950", label: "Objectif 950", icon: Target, badge: "900+" },
-  { href: "/srs", label: "Révisions", icon: RefreshCw, showDue: true },
-  { href: "/vocabulary", label: "Vocabulaire", icon: Languages },
-  { href: "/grammar", label: "Grammaire", icon: FileText },
-  { href: "/stats", label: "Statistiques", icon: BarChart3 },
-];
-
-const ROUTE_TITLES: Array<{ match: string; title: string; subtitle: string }> = [
-  { match: "/practice", title: "Entraînement", subtitle: "Catalogue des 7 parties officielles du TOEIC" },
-  { match: "/exam", title: "Examens blancs", subtitle: "Simulations chronométrées en conditions réelles" },
-  { match: "/mode-950", title: "Objectif 950", subtitle: "Parcours adaptatif (seuil ≥ 10 tentatives & ≥ 85 %)" },
-  { match: "/srs", title: "Révisions (SRS)", subtitle: "Mémoire espacée SM-2 sur tes erreurs et ton vocabulaire" },
-  { match: "/vocabulary", title: "Vocabulaire TOEIC", subtitle: "Lexique business par thème avec exemples en contexte" },
-  { match: "/grammar", title: "Fiches de grammaire", subtitle: "Règles courtes reliées à tes erreurs fréquentes" },
-  { match: "/stats", title: "Statistiques", subtitle: "Évolution, précision par catégorie et rythme" },
-  { match: "/questions", title: "Banque & Qualité", subtitle: "Audit, filtrage paginé et difficulté réelle locale" },
-  { match: "/", title: "Tableau de bord", subtitle: "Prépa TOEIC gratuite · Progression locale dans ton navigateur" },
-];
-
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || "/";
   const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, "") : "/";
@@ -70,8 +50,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const [darkMode, setDarkMode] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [goalModalOpen, setGoalModalOpen] = useState(false);
   const [syncNotice, setSyncNotice] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const targetProfile = useMemo(
+    () => getTargetProfile(state.profile.targetScore),
+    [state.profile.targetScore]
+  );
 
   const stats: ShellStats = useMemo(() => {
     const totalQuestions = bank?.questions.length ?? 1217;
@@ -111,7 +97,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       flaggedQuestions,
       disabledQuestions,
       srsDueCount,
-      targetScore: state.profile.targetScore,
+      targetScore: targetProfile.targetScore,
       latestEstimate: latestScored
         ? {
             mode: latestScored.mode,
@@ -122,7 +108,53 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           }
         : null,
     };
-  }, [bank, state]);
+  }, [bank, state, targetProfile.targetScore]);
+
+  const sidebarItems = useMemo(
+    () => [
+      { href: "/", label: "Tableau de bord", icon: LayoutDashboard },
+      { href: "/practice", label: "Entraînement", icon: BookOpen },
+      { href: "/exam", label: "Examens blancs", icon: ClipboardCheck },
+      {
+        href: "/mode-950",
+        label: `Objectif ${targetProfile.targetScore}`,
+        icon: Target,
+        badge: targetProfile.sidebarBadge,
+      },
+      { href: "/srs", label: "Révisions", icon: RefreshCw, showDue: true },
+      { href: "/vocabulary", label: "Vocabulaire", icon: Languages },
+      { href: "/grammar", label: "Grammaire", icon: FileText },
+      { href: "/stats", label: "Statistiques", icon: BarChart3 },
+    ],
+    [targetProfile]
+  );
+
+  const routeTitles = useMemo(
+    () => [
+      { match: "/practice", title: "Entraînement", subtitle: "Catalogue des 7 parties officielles du TOEIC" },
+      { match: "/exam", title: "Examens blancs", subtitle: "Simulations chronométrées en conditions réelles" },
+      {
+        match: "/mode-950",
+        title: `Objectif ${targetProfile.targetScore}`,
+        subtitle: `Parcours adaptatif · palier ${targetProfile.tierRangeLabel} (seuil ≥ 10 tentatives & ≥ ${targetProfile.adaptiveThresholdPct} %)`,
+      },
+      { match: "/srs", title: "Révisions (SRS)", subtitle: "Mémoire espacée SM-2 sur tes erreurs et ton vocabulaire" },
+      {
+        match: "/vocabulary",
+        title: "Vocabulaire TOEIC",
+        subtitle: `Lexique business par thème · prioritaire niv. ${targetProfile.recommendedVocabLevel} pour ton objectif ${targetProfile.targetScore}`,
+      },
+      { match: "/grammar", title: "Fiches de grammaire", subtitle: "Règles courtes reliées à tes erreurs fréquentes" },
+      {
+        match: "/stats",
+        title: "Statistiques",
+        subtitle: `Évolution vers ${targetProfile.targetScore}/990, précision par catégorie et rythme`,
+      },
+      { match: "/questions", title: "Banque & Qualité", subtitle: "Audit, filtrage paginé et difficulté réelle locale" },
+      { match: "/", title: "Tableau de bord", subtitle: `Prépa TOEIC gratuite · Objectif ${targetProfile.targetScore}/990 (${targetProfile.cefr})` },
+    ],
+    [targetProfile]
+  );
 
   const isExerciseScreen =
     /^\/practice\/\d+/.test(normalizedPath) || /^\/exam\/.+/.test(normalizedPath);
@@ -137,7 +169,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   function flashNotice(msg: string) {
     setSyncNotice(msg);
-    setTimeout(() => setSyncNotice(null), 3500);
+    setTimeout(() => setSyncNotice(null), 4000);
   }
 
   function toggleTheme() {
@@ -180,9 +212,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         `Progression restaurée : ${summary.attemptsCount} tentatives, ${summary.flashcardsCount} cartes SRS.`
       );
     } catch (err) {
-      flashNotice(
-        err instanceof Error ? err.message : "Fichier JSON invalide."
-      );
+      flashNotice(err instanceof Error ? err.message : "Fichier JSON invalide.");
     }
   }
 
@@ -195,9 +225,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   const routeMeta =
-    ROUTE_TITLES.find((r) =>
+    routeTitles.find((r) =>
       r.match === "/" ? normalizedPath === "/" : normalizedPath.startsWith(r.match)
-    ) ?? ROUTE_TITLES[ROUTE_TITLES.length - 1];
+    ) ?? routeTitles[routeTitles.length - 1];
 
   const isNavActive = (href: string) =>
     href === "/"
@@ -265,16 +295,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </div>
               <div className="leading-tight">
                 <div className="font-extrabold text-base tracking-tight text-slate-900 dark:text-white">
-                  Apex950
+                  Apex TOEIC
                 </div>
                 <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                  Prépa TOEIC partagée · 100 % gratuite
+                  Cible {targetProfile.targetScore} · 100 % gratuit
                 </div>
               </div>
             </Link>
 
             <nav className="space-y-1">
-              {SIDEBAR_ITEMS.map(({ href, label, icon: Icon, badge, showDue }) => {
+              {sidebarItems.map(({ href, label, icon: Icon, badge, showDue }) => {
                 const active = isNavActive(href);
                 return (
                   <Link
@@ -346,7 +376,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white font-extrabold">
                     A
                   </div>
-                  <span className="font-extrabold text-base">Apex950</span>
+                  <span className="font-extrabold text-base">Apex TOEIC</span>
                 </div>
                 <button
                   type="button"
@@ -358,8 +388,26 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </button>
               </div>
 
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setGoalModalOpen(true);
+                }}
+                className="w-full flex items-center justify-between rounded-xl border border-blue-200 bg-blue-50/70 px-3 py-2 text-xs font-semibold text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/15 dark:text-blue-300"
+              >
+                <span className="flex items-center gap-1.5">
+                  <Target className="h-3.5 w-3.5" />
+                  Objectif : <strong className="font-mono">{stats.targetScore}/990</strong>
+                </span>
+                <span className="inline-flex items-center gap-1 text-[11px]">
+                  <Pencil className="h-3 w-3" />
+                  Modifier
+                </span>
+              </button>
+
               <nav className="space-y-1">
-                {SIDEBAR_ITEMS.map(({ href, label, icon: Icon, badge, showDue }) => {
+                {sidebarItems.map(({ href, label, icon: Icon, badge, showDue }) => {
                   const active = isNavActive(href);
                   return (
                     <Link
@@ -439,7 +487,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5 shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
+              {/* Capsule mobile rapide pour changer d'objectif */}
+              <button
+                type="button"
+                onClick={() => setGoalModalOpen(true)}
+                aria-label="Modifier mon objectif TOEIC"
+                className="sm:hidden inline-flex items-center gap-1 rounded-xl border border-blue-200 bg-blue-50 px-2.5 py-1.5 font-mono text-xs font-extrabold text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/15 dark:text-blue-300"
+              >
+                <Target className="h-3.5 w-3.5" />
+                <span>{stats.targetScore}</span>
+                <Pencil className="h-3 w-3 opacity-75" />
+              </button>
+
+              {/* Capsule score estimé + objectif cliquable (Desktop / Tablette) */}
               <div className="hidden sm:flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-1.5 dark:border-slate-800 dark:bg-slate-900">
                 <div>
                   <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -457,14 +518,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   )}
                 </div>
                 <div className="h-6 w-px bg-slate-200 dark:bg-slate-700" />
-                <div>
-                  <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    Objectif
+                <button
+                  type="button"
+                  onClick={() => setGoalModalOpen(true)}
+                  title="Modifier ton objectif TOEIC (adapte paliers, seuils, cadence et graphiques)"
+                  className="group text-left rounded-lg px-1.5 py-0.5 -mx-1.5 -my-0.5 hover:bg-blue-50 dark:hover:bg-blue-500/15 transition"
+                >
+                  <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 group-hover:text-blue-600 dark:text-slate-400 dark:group-hover:text-blue-300 flex items-center gap-1">
+                    <span>Objectif</span>
+                    <Pencil className="h-2.5 w-2.5" />
                   </div>
                   <div className="font-mono text-xs font-extrabold text-blue-600 dark:text-blue-400">
                     {stats.targetScore}
                   </div>
-                </div>
+                </button>
               </div>
 
               <button
@@ -506,7 +573,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-6">
             <span className="flex items-center gap-1.5">
               <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-              Apex950 · 100 % gratuit · Progression enregistrée localement dans ton navigateur
+              Apex TOEIC · 100 % gratuit · Progression enregistrée localement dans ton navigateur
             </span>
             <span>
               Scores /990 = estimations conservatrices (diagnostic & tests blancs uniquement ; ETS ne publie pas de table officielle)
@@ -514,6 +581,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </footer>
       </div>
+
+      {/* Modale de personnalisation de l'objectif TOEIC */}
+      {goalModalOpen && (
+        <TargetGoalModal
+          currentScore={stats.targetScore}
+          onClose={() => setGoalModalOpen(false)}
+          onSaved={(nextScore) => {
+            const tp = getTargetProfile(nextScore);
+            flashNotice(
+              `Objectif mis à jour : ${tp.targetScore}/990 (${tp.cefr}) · palier ${tp.tierRangeLabel}, seuil ${tp.adaptiveThresholdPct} %, cadence Part 5 ≤ ${tp.part5TargetSec} s.`
+            );
+          }}
+        />
+      )}
 
       {/* Barre de navigation fixe en bas sur mobile */}
       <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-[#0f172a]/95">

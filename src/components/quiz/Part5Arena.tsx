@@ -31,6 +31,8 @@ import {
 } from "@/lib/toeic/categories";
 import { ReportModal } from "./ReportModal";
 import { QuestionEditorModal } from "./QuestionEditorModal";
+import { useBankAndState } from "@/lib/client-store/useBankAndState";
+import { getTargetProfile } from "@/lib/toeic/target-profile";
 
 interface AttemptRecord {
   questionId: string;
@@ -65,6 +67,10 @@ export function Part5Arena({
   initialLimit = 15,
   initialCategory = "ALL",
 }: Part5ArenaProps) {
+  const { state: localState } = useBankAndState();
+  const targetProfile = getTargetProfile(localState.profile.targetScore);
+  const userTargetSec = targetProfile.part5TargetSec;
+
   // Configuration de session
   const [phase, setPhase] = useState<"setup" | "running" | "summary">("setup");
   const [limit, setLimit] = useState(initialLimit);
@@ -383,7 +389,7 @@ export function Part5Arena({
         ? Math.round(records.reduce((s, r) => s + r.attempt.timeSpentSec, 0) / total)
         : 0;
     const underTarget = records.filter(
-      (r) => r.attempt.timeSpentSec <= (r.question.targetTimeSec || 20)
+      (r) => r.attempt.timeSpentSec <= userTargetSec
     ).length;
 
     const byCat = new Map<string, { total: number; correct: number }>();
@@ -403,7 +409,7 @@ export function Part5Arena({
       underTarget,
       byCat: Array.from(byCat.entries()),
     };
-  }, [questions, attemptsByQ]);
+  }, [questions, attemptsByQ, userTargetSec]);
 
   function renderPrompt(question: SerializedQuestion) {
     const parts = question.prompt.split("_____");
@@ -460,7 +466,7 @@ export function Part5Arena({
                 Configurer ta série Part 5
               </h1>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                Interface fidèle à la feuille de réponse avec bulles A/B/C/D, grille de navigation et chrono cible &lt; 20 s.
+                Interface fidèle à la feuille de réponse avec bulles A/B/C/D, grille de navigation et chrono cible ≤ {userTargetSec} s (Objectif {targetProfile.targetScore}).
               </p>
             </div>
 
@@ -499,7 +505,8 @@ export function Part5Arena({
                   <option value="ALL">Tous niveaux (600 → 950)</option>
                   <option value="600">Fondamentaux (600)</option>
                   <option value="750">Intermédiaire+ (750)</option>
-                  <option value="900_PLUS">Objectif 900+ / 950</option>
+                  <option value="900">Avancé (900)</option>
+                  <option value="900_PLUS">Excellence (900+ / 950)</option>
                 </select>
               </div>
 
@@ -534,10 +541,10 @@ export function Part5Arena({
                   <Timer className="h-5 w-5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
                   <div>
                     <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                      Chrono vitesse (&lt; 20 s)
+                      Chrono vitesse (≤ {userTargetSec} s)
                     </p>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Alerte visuelle au-delà de 20 s par question.
+                      Alerte visuelle au-delà de {userTargetSec} s par question (Objectif {targetProfile.targetScore}).
                     </p>
                   </div>
                 </div>
@@ -647,7 +654,7 @@ export function Part5Arena({
                 </h1>
                 <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                   Temps moyen : <strong className="font-mono">{summaryStats.avgTime} s/question</strong> ·{" "}
-                  {summaryStats.underTarget}/{summaryStats.total} sous la cible des 20 s
+                  {summaryStats.underTarget}/{summaryStats.total} sous la cible des {userTargetSec} s
                 </p>
               </div>
 
@@ -779,7 +786,7 @@ export function Part5Arena({
   // ==================== PHASE 2 : ÉCRAN D'EXERCICE FORMAT EXAMEN ====================
   if (!currentQuestion) return null;
 
-  const targetSec = currentQuestion.targetTimeSec || 20;
+  const targetSec = userTargetSec;
   const isFlagged = Boolean(flaggedIds[currentQuestion.id]);
   const showImmediateCorrection = isCurrentSubmitted && !examSimulationMode;
   const trapLabel = getTrapLabel(currentQuestion.trapType);
