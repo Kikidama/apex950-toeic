@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  AlertTriangle,
   BarChart3,
   BookOpen,
   ClipboardCheck,
@@ -15,6 +16,7 @@ import {
   Moon,
   Pencil,
   RefreshCw,
+  RotateCcw,
   ShieldCheck,
   SlidersHorizontal,
   Sun,
@@ -23,7 +25,11 @@ import {
   X,
 } from "lucide-react";
 import { useBankAndState } from "@/lib/client-store/useBankAndState";
-import { exportProgressBlob, importProgressJson } from "@/lib/client-store/storage";
+import {
+  exportProgressBlob,
+  importProgressJson,
+  resetLocalProgress,
+} from "@/lib/client-store/storage";
 import { getTargetProfile } from "@/lib/toeic/target-profile";
 import { TargetGoalModal } from "@/components/TargetGoalModal";
 
@@ -52,6 +58,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [goalModalOpen, setGoalModalOpen] = useState(false);
+  const [resetModalOpen, setResetModalOpen] = useState(false);
   const [syncNotice, setSyncNotice] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -395,6 +402,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <span>Importer</span>
               </button>
             </div>
+            <button
+              type="button"
+              onClick={() => setResetModalOpen(true)}
+              title="Effacer toute ma progression locale et repartir à zéro"
+              className="w-full flex items-center justify-center gap-1.5 rounded-xl border border-rose-200/80 bg-rose-50/50 px-2.5 py-2 text-[11px] font-semibold text-rose-700 hover:bg-rose-100/80 transition dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300 dark:hover:bg-rose-500/20"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              <span>Réinitialiser (repartir à 0)</span>
+            </button>
           </div>
         </div>
       </aside>
@@ -496,6 +512,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <span>Importer</span>
                 </button>
               </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setResetModalOpen(true);
+                }}
+                className="w-full flex items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50/70 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                <span>Réinitialiser (repartir à 0)</span>
+              </button>
             </div>
           </div>
         </div>
@@ -633,6 +660,70 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             );
           }}
         />
+      )}
+
+      {/* Modale de confirmation Reset complet */}
+      {resetModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/55 backdrop-blur-xs p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="reset-modal-title"
+        >
+          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-700 dark:bg-[#0f172a] space-y-4">
+            <div className="flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-600 dark:bg-rose-500/20 dark:text-rose-300">
+                <AlertTriangle className="h-5 w-5" />
+              </div>
+              <div>
+                <h2
+                  id="reset-modal-title"
+                  className="text-base font-extrabold text-slate-900 dark:text-white"
+                >
+                  Tout réinitialiser (repartir à 0) ?
+                </h2>
+                <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Cette action efface <strong>toutes tes données locales</strong> dans ce navigateur : tentatives, sessions, statistiques, cartes SRS, masquages et objectif choisi. Tes <strong>3 tests blancs réservés</strong> redeviennent disponibles (0/3 passés) et tu pourras choisir un nouvel objectif.
+                </p>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-900/50 flex items-center justify-between gap-2 text-xs">
+              <span className="text-slate-600 dark:text-slate-400">
+                Tu veux garder une copie avant ?
+              </span>
+              <button
+                type="button"
+                onClick={handleExportProgress}
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:border-blue-300 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              >
+                <Download className="h-3 w-3" />
+                <span>Exporter JSON</span>
+              </button>
+            </div>
+
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <button
+                type="button"
+                onClick={() => setResetModalOpen(false)}
+                className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              >
+                Annuler
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setResetModalOpen(false);
+                  resetLocalProgress();
+                }}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-700 transition"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                <span>Confirmer le reset</span>
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {/* Barre de navigation fixe en bas sur mobile */}
