@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* Tailwind v4: classe .dark explicite pour que le thème CLAIR soit toujours actif par défaut */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --canvas: #f5f7fb;
+  --surface: #ffffff;
+  --surface-soft: #f8fafc;
+  --border-subtle: #e4e9f2;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --accent: #2563eb;
+}
+
+html.dark {
+  color-scheme: dark;
+  --canvas: #0b1120;
+  --surface: #111827;
+  --surface-soft: #172033;
+  --border-subtle: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --accent: #3b82f6;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans), "Plus Jakarta Sans", "Nunito", system-ui, -apple-system, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.font-mono,
+kbd {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.09" />
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" />
+  
+      <rect x="0" y="370" width="800" height="130" fill="#e2e8f0"/>
+      <rect x="330" y="295" width="350" height="22" rx="4" fill="#b45309" filter="url(#sh)"/>
+      <rect x="355" y="317" width="20" height="125" fill="#92400e"/>
+      <rect x="635" y="317" width="20" height="125" fill="#92400e"/>
+      <!-- Notepad & desk phone base -->
+      <rect x="390" y="280" width="95" height="15" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+      <rect x="545" y="268" width="70" height="27" rx="5" fill="#1e293b"/>
+      <!-- Standing man -->
+      <circle cx="285" cy="145" r="29" fill="#e0ac69"/>
+      <rect x="248" y="180" width="76" height="126" rx="16" fill="#475569"/>
+      <rect x="256" y="306" width="26" height="130" rx="8" fill="#1e293b"/>
+      <rect x="290" y="306" width="26" height="130" rx="8" fill="#1e293b"/>
+      <!-- Left arm holding phone handset to ear -->
+      <path d="M255 204 L235 168 L260 154" stroke="#475569" stroke-width="18" stroke-linecap="round" fill="none"/>
+      <rect x="248" y="138" width="12" height="32" rx="5" fill="#0f172a"/>
+      <!-- Right arm writing on notepad -->
+      <path d="M318 208 L404 282" stroke="#475569" stroke-width="18" stroke-linecap="round"/>
+      <line x1="402" y1="280" x2="424" y2="288" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+    
+</svg>

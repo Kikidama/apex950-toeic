@@ -1,0 +1,310 @@
+[
+  {
+    "id": "cmwtiu1xa000sbyw44q5utuzm",
+    "slug": "business-collocations",
+    "title": "Collocations & Faux amis business",
+    "category": "business_vocab",
+    "partFocus": "Parts 5, 6 & 7",
+    "summaryFr": "Au-delà de 850 points, le vocabulaire ne se devine plus par simple élimination : il faut connaître la collocation exacte (quel verbe va avec quel nom, quelle préposition va avec quel adjectif).",
+    "rules": [
+      {
+        "heading": "1. Prépositions de conformité et de condition",
+        "rule": "in compliance WITH / comply WITH · adhere TO · conform TO (conform WITH existe aussi) · contingent ON / UPON · liable FOR (responsable de : liable for damages) ≠ liable TO (passible de, sujet à : liable to a fine, liable to change) · exempt FROM · proficient IN (domaine) ou AT (activité : proficient at negotiating).",
+        "examples": [
+          {
+            "en": "Claims must be submitted in strict compliance with the finance manual.",
+            "fr": "Les demandes de remboursement doivent être soumises dans le strict respect du manuel financier.",
+            "highlight": "in strict compliance with"
+          }
+        ]
+      },
+      {
+        "heading": "2. Verbes proches départagés par l'objet",
+        "rule": "terminate a contract (résilier, transitif) ≠ expire / lapse (expirer, devenir caduc, intransitifs : the contract expires) ; overrule an objection / a decision (une autorité supérieure l'annule) ≠ repeal a law (abroger) ≠ revoke a license (retirer, révoquer) ≠ retract a statement / an offer (revenir sur sa propre déclaration ou offre).",
+        "examples": [
+          {
+            "en": "The client exercised its right to terminate the service agreement.",
+            "fr": "Le client a exercé son droit de résilier le contrat de service.",
+            "highlight": "terminate the service agreement"
+          }
+        ]
+      }
+    ],
+    "traps950": [
+      "Faux ami : « n'avoir aucune incidence sur » = have no BEARING on (ou have no impact on), jamais *have no incidence on* : en anglais, incidence signifie fréquence ou taux (the incidence of fraud).",
+      "Paronymes : considerable (important, considérable) ≠ considerate (attentionné, prévenant) ; complimentary (gratuit, offert ; ou élogieux) ≠ complementary (complémentaire)."
+    ]
+  },
+  {
+    "id": "cmwtiu1xj000tbyw49w9h72ez",
+    "slug": "comparatives",
+    "title": "Comparatifs & Quantifieurs (fewer / less)",
+    "category": "comparatives_quantifiers",
+    "partFocus": "Parts 5 & 6",
+    "summaryFr": "Vérifie toujours deux indices : la présence de « than » (comparatif obligatoire) et la nature dénombrable ou indénombrable du nom.",
+    "rules": [
+      {
+        "heading": "1. Fewer (pluriel dénombrable) vs Less (indénombrable)",
+        "rule": "Au TOEIC, la norme ETS est stricte : fewer + nom pluriel dénombrable (fewer complaints, fewer delays) ; less + indénombrable (less time, less revenue). Exception standard : less than + quantité perçue comme un tout (durée, somme, distance, poids) : less than three weeks, less than $500.",
+        "examples": [
+          {
+            "en": "The help desk received fewer billing complaints than it did last month.",
+            "fr": "Le service d'assistance a reçu moins de réclamations liées à la facturation que le mois dernier.",
+            "highlight": "fewer billing complaints"
+          }
+        ]
+      },
+      {
+        "heading": "2. Intensificateurs de comparatif",
+        "rule": "Pour renforcer un comparatif, utilise much / far / a lot / even / significantly / considerably + comparatif ; pour l'atténuer, slightly / a little. Jamais very devant un comparatif (*very faster*).",
+        "examples": [
+          {
+            "en": "The new software processes orders significantly faster than before.",
+            "fr": "Le nouveau logiciel traite les commandes nettement plus vite qu'auparavant.",
+            "highlight": "significantly faster than"
+          }
+        ]
+      }
+    ],
+    "traps950": [
+      "Noms indénombrables en anglais (dénombrables en français) : equipment, information, feedback, luggage, furniture, advice. Jamais de -s ni d'article a/an. On les emploie avec less, much, little, a great deal of, an amount of, et on les compte avec a piece of (a piece of equipment, two pieces of advice)."
+    ]
+  },
+  {
+    "id": "cmwtiu235001cbyw48p2nq5r4",
+    "slug": "conditionals-inversion",
+    "title": "Conditionnels inversés (Sans « if »)",
+    "category": "verb_forms",
+    "partFocus": "Part 5 (Niv. 900–950)",
+    "summaryFr": "L'inversion formelle supprime « if » et place l'auxiliaire (should, had, were) en tête de proposition. C'est l'un des points les plus rentables pour passer de 850 à 950.",
+    "rules": [
+      {
+        "heading": "1. Type 1 (éventualité) : Should + sujet + base verbale",
+        "rule": "Équivaut à « If + sujet + should + base verbale » (si jamais…). La principale est à l'impératif, au présent ou au futur (will). Fréquent dans les règlements, les e-mails aux clients et les procédures.",
+        "examples": [
+          {
+            "en": "Should any discrepancies arise, notify the audit desk immediately.",
+            "fr": "Si des écarts venaient à être constatés, prévenez immédiatement le service d'audit.",
+            "highlight": "Should any discrepancies arise"
+          }
+        ]
+      },
+      {
+        "heading": "2. Type 3 (irréel du passé) : Had + sujet + participe passé",
+        "rule": "Équivaut à « If + sujet + had + participe passé ». Dans la principale : would / could / might have + participe passé (ou would + base verbale pour une conséquence présente : Had we invested, we would be profitable now). Locution figée : Had it not been for + nom (sans…).",
+        "examples": [
+          {
+            "en": "Had the committee approved the hedging strategy, the firm would have avoided the losses.",
+            "fr": "Si le comité avait approuvé la stratégie de couverture, l'entreprise aurait évité ces pertes.",
+            "highlight": "Had the committee approved"
+          }
+        ]
+      }
+    ],
+    "traps950": [
+      "Avec l'inversion, « if » disparaît (*If had the committee approved* est incorrect). Au type 3, l'auxiliaire est toujours Had + participe passé (Had we known, jamais *Did we know*). À la forme négative, pas de contraction : Had it not been for, jamais *Hadn't it been for*.",
+      "Type 2 inversé : Were + sujet + to + base verbale (Were the supplier to default, we would switch vendors) ou Were + sujet + attribut (Were I in your position, I would accept the offer)."
+    ]
+  },
+  {
+    "id": "cmwtiu1qi0001byw4khzhi2dr",
+    "slug": "word-families",
+    "title": "Familles de mots & suffixes (Morphologie)",
+    "category": "word_families",
+    "partFocus": "Parts 5 & 6",
+    "summaryFr": "Repère d'abord la fonction syntaxique du blanc (nom, adjectif, adverbe ou verbe) avant même de traduire la phrase. C'est la clé pour répondre en moins de 12 secondes.",
+    "rules": [
+      {
+        "heading": "1. Déterminant + (adjectif) + NOM",
+        "rule": "Après a / an / the / un possessif / un démonstratif, ou après une préposition, si le groupe nominal se termine au blanc, il faut un NOM (suffixes typiques : -tion, -ment, -ness, -ity, -ance/-ence). Un adjectif peut s'intercaler entre le déterminant et le nom, mais il ne termine jamais le groupe.",
+        "examples": [
+          {
+            "en": "Customer satisfaction scores showed a remarkable improvement.",
+            "fr": "Les scores de satisfaction client ont affiché une amélioration remarquable.",
+            "highlight": "a remarkable improvement"
+          }
+        ]
+      },
+      {
+        "heading": "2. ADVERBE devant adjectif ou participe",
+        "rule": "Un adverbe (souvent en -ly) modifie un verbe, un adjectif, un participe ou un autre adverbe. Quand le mot du blanc indique le degré ou la manière de l'adjectif qui suit, choisis l'ADVERBE (disproportionately costly) et non l'adjectif (*disproportionate costly*).",
+        "examples": [
+          {
+            "en": "Customs inspections proved disproportionately costly.",
+            "fr": "Les inspections douanières se sont révélées d'un coût disproportionné.",
+            "highlight": "disproportionately costly"
+          }
+        ]
+      }
+    ],
+    "traps950": [
+      "Deux noms de la même famille : on les départage par le sens, qualité abstraite ou ressource concrète (resourcefulness = ingéniosité, débrouillardise ≠ resources = ressources, moyens).",
+      "Verbe d'état (prove, remain, appear, seem, become) + _____ + adjectif : le blanc entre le verbe et l'adjectif est un ADVERBE (remained remarkably stable). Sans adjectif après le blanc, le verbe d'état demande au contraire un ADJECTIF attribut (remained stable, jamais *remained stably*)."
+    ]
+  },
+  {
+    "id": "cmwtiu1r30004byw4evf52u70",
+    "slug": "verb-forms",
+    "title": "Formes verbales : temps, voix & participes",
+    "category": "verb_forms",
+    "partFocus": "Parts 5 & 6",
+    "summaryFr": "Vérifie systématiquement 3 axes dans cet ordre : (1) Y a-t-il déjà un verbe conjugué ? (2) Voix active ou passive ? (3) Marqueur temporel exact.",
+    "rules": [
+      {
+        "heading": "1. Marqueurs temporels incontournables",
+        "rule": "Since + point de départ (date ou proposition au prétérit) → present perfect dans la principale. By the time + présent (à valeur de futur) → future perfect (will have + participe passé) ; By the time + prétérit → past perfect (had + participe passé). Before / after : le past perfect est possible mais souvent facultatif, car la conjonction indique déjà l'ordre des actions.",
+        "examples": [
+          {
+            "en": "By the time the blueprints are approved next quarter, the firm will have secured the necessary steel.",
+            "fr": "D'ici à ce que les plans soient approuvés au trimestre prochain, l'entreprise se sera procuré l'acier nécessaire.",
+            "highlight": "will have secured"
+          }
+        ]
+      },
+      {
+        "heading": "2. Propositions participiales réduites (V-ing vs participe passé)",
+        "rule": "Si la phrase a déjà un verbe principal, la proposition réduite utilise V-ing (sens actif) ou le participe passé (sens passif). Le choix dépend du rapport avec le sujet de la proposition principale : si ce sujet fait l'action → V-ing ; s'il la subit → participe passé.",
+        "examples": [
+          {
+            "en": "Adopted only last month, the framework has already reduced audit findings.",
+            "fr": "Adopté le mois dernier seulement, le dispositif a déjà permis de réduire les constats d'audit.",
+            "highlight": "Adopted only last month"
+          }
+        ]
+      },
+      {
+        "heading": "3. Accord sujet-verbe à distance",
+        "rule": "Each of + pluriel = SINGULIER ; The number of + pluriel = SINGULIER (≠ A number of + pluriel = PLURIEL) ; along with / as well as / together with ne rendent PAS le sujet pluriel : accorde avec le premier élément.",
+        "examples": [
+          {
+            "en": "The CFO, along with two partners, is scheduled to brief the committee.",
+            "fr": "Le directeur financier, accompagné de deux associés, doit faire un point devant le comité.",
+            "highlight": "The CFO ... is scheduled"
+          }
+        ]
+      }
+    ],
+    "traps950": [
+      "keep / leave / find / have + COD + _____ : participe passé si le COD subit l'action (keep the logs updated), V-ing s'il la fait (keep the engines running, leave customers waiting). Réfléchis au sens : ne choisis ni l'une ni l'autre forme par réflexe.",
+      "Look forward to / be committed to / be dedicated to / object to / be used to : ici « to » est une PRÉPOSITION, suivie d'un nom ou de V-ing (look forward to meeting you), jamais de la base verbale. Prior to est lui-même une préposition (prior to signing)."
+    ]
+  },
+  {
+    "id": "cmwtiu1v4000lbyw4g9qc7xqg",
+    "slug": "pronouns",
+    "title": "Pronoms, réfléchis & relatifs",
+    "category": "pronouns",
+    "partFocus": "Parts 5 & 6",
+    "summaryFr": "Identifie l'antécédent (personne/chose, singulier/pluriel, 2 éléments vs 3+) et la fonction du pronom DANS sa propre proposition.",
+    "rules": [
+      {
+        "heading": "1. Pronoms réfléchis & autonomie",
+        "rule": "by + myself / yourself / himself / herself / itself / ourselves / yourselves / themselves = seul (sans aide extérieure ou sans compagnie). Équivalent : on one's own (on their own).",
+        "examples": [
+          {
+            "en": "The engineers completed the security checks by themselves.",
+            "fr": "Les ingénieurs ont effectué les contrôles de sécurité seuls, sans aide extérieure.",
+            "highlight": "by themselves"
+          }
+        ]
+      },
+      {
+        "heading": "2. Neither (2) vs None (3+)",
+        "rule": "Pour deux éléments (souvent annoncés par both, the two), utilise neither (aucun des deux ; verbe au singulier en anglais soutenu) et non none. None s'emploie pour trois éléments ou plus, ou pour un indénombrable ; il accepte le singulier comme le pluriel.",
+        "examples": [
+          {
+            "en": "Both software suites offer barcode tracking, yet neither supports multi-currency invoicing.",
+            "fr": "Les deux suites logicielles proposent le suivi par codes-barres, mais aucune des deux ne prend en charge la facturation multidevise.",
+            "highlight": "neither supports"
+          }
+        ]
+      },
+      {
+        "heading": "3. Relatif possessif whose & nominaux whoever/whomever",
+        "rule": "whose s'emploie pour une personne mais aussi pour une entreprise ou un objet (a firm whose clients…). Pour choisir entre whoever et whomever, regarde le rôle du pronom DANS la subordonnée : sujet → whoever ; complément d'objet → whomever.",
+        "examples": [
+          {
+            "en": "Organizers will reimburse travel costs for whoever is selected to speak.",
+            "fr": "Les organisateurs rembourseront les frais de déplacement de quiconque sera retenu comme intervenant.",
+            "highlight": "whoever is selected"
+          }
+        ]
+      }
+    ],
+    "traps950": [
+      "Une préposition devant whoever (for whoever is selected) ne transforme PAS whoever en whomever : si le pronom est sujet du verbe qui suit, c'est whoever. C'est toute la subordonnée qui est complément de la préposition.",
+      "Whose est directement suivi d'un nom, sans article (a conglomerate whose combined network spans…, jamais *whose the network*)."
+    ]
+  },
+  {
+    "id": "cmwtiu1vc000mbyw422wkagdb",
+    "slug": "prepositions-vs-conjunctions",
+    "title": "Prépositions vs Conjonctions & Connecteurs",
+    "category": "prep_vs_conj",
+    "partFocus": "Parts 5 & 6",
+    "summaryFr": "Règle d'or TOEIC : regarde ce qui suit le blanc. Groupe nominal ou V-ing, sans verbe conjugué → PRÉPOSITION. Sujet + verbe conjugué → CONJONCTION. Ponctuation `; _____,` → ADVERBE DE LIAISON. Attention : since, before, after et until peuvent être prépositions OU conjonctions.",
+    "rules": [
+      {
+        "heading": "1. Tableau de correspondance obligatoire",
+        "rule": "Concession : Despite / In spite of / Notwithstanding (+ nom ou V-ing) vs Although / Though / Even though (+ S+V). Opposition : whereas / while (+ S+V). Cause : Because of / Due to / Owing to (+ nom) vs Because / Since / As (+ S+V).",
+        "examples": [
+          {
+            "en": "Notwithstanding its modest budget, the chain led the regional market.",
+            "fr": "Malgré son budget modeste, l'enseigne a dominé le marché régional.",
+            "highlight": "Notwithstanding its modest budget"
+          }
+        ]
+      },
+      {
+        "heading": "2. Ponctuation `; _____,`",
+        "rule": "Entre un point-virgule et une virgule, il faut un adverbe ou une locution adverbiale de liaison (however, nevertheless, by contrast, therefore, consequently). Jamais une conjonction (whereas, although) ni une préposition (despite).",
+        "examples": [
+          {
+            "en": "Milan exceeded its target; by contrast, Frankfurt fell slightly short.",
+            "fr": "Milan a dépassé son objectif ; en revanche, Francfort est resté légèrement en deçà.",
+            "highlight": "; by contrast,"
+          }
+        ]
+      }
+    ],
+    "traps950": [
+      "Condition formelle : provided (that) / providing (that) / on condition that + S+V (≠ barring + nom = sauf en cas de, à moins de).",
+      "Inversion après adverbe négatif : Hardly / Scarcely + had + S + participe passé … WHEN (before est aussi possible) ; No sooner + had + S + participe passé … THAN (Hardly had the meeting begun when the power failed)."
+    ]
+  },
+  {
+    "id": "cmwtiu23e001dbyw4khq7nqhu",
+    "slug": "subjunctive",
+    "title": "Subjonctif mandatif formel",
+    "category": "verb_forms",
+    "partFocus": "Part 5 (Niv. 900–950)",
+    "summaryFr": "Après un verbe, un nom ou un adjectif exprimant une exigence ou une recommandation, suivi de « that », le verbe de la subordonnée se met à la BASE VERBALE invariable : sans -s à la 3e personne, « be » au lieu de is/are/was, y compris au passif. L'anglais britannique utilise aussi should + base verbale.",
+    "rules": [
+      {
+        "heading": "1. Déclencheurs clés au TOEIC",
+        "rule": "Verbes : stipulate, recommend, require, insist, mandate, request, urge, propose, demand, suggest, advise (+ that). Noms : recommendation, requirement, request, proposal (+ that). Adjectifs : essential, imperative, mandatory, vital, crucial, necessary, important (+ that). Attention : insist et suggest au sens d'affirmer / laisser entendre sont suivis de l'indicatif (He insisted that the figures were accurate).",
+        "examples": [
+          {
+            "en": "The charter stipulates that any contract exceeding $250,000 be countersigned.",
+            "fr": "La charte stipule que tout contrat d'un montant supérieur à 250 000 $ doit être contresigné.",
+            "highlight": "stipulates that ... be countersigned"
+          }
+        ]
+      },
+      {
+        "heading": "2. Négation au subjonctif",
+        "rule": "On place simplement « not » devant la base verbale, sans auxiliaire do (jamais *don't* ni *doesn't*) : insisted that the report not be released early.",
+        "examples": [
+          {
+            "en": "Counsel advised that the memo not be circulated outside the committee.",
+            "fr": "Le conseil juridique a recommandé que la note ne soit pas diffusée en dehors du comité.",
+            "highlight": "not be circulated"
+          }
+        ]
+      }
+    ],
+    "traps950": [
+      "Même si le verbe principal est au passé (recommended, insisted), la subordonnée reste à la base verbale invariable : « that all files be archived », jamais « were archived » ni « are archived »."
+    ]
+  }
+]

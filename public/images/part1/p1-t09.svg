@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.09" />
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" />
+  
+      <rect x="0" y="340" width="800" height="160" fill="#e2e8f0"/>
+      <rect x="110" y="325" width="580" height="24" rx="4" fill="#94a3b8"/>
+      <circle cx="345" cy="142" r="29" fill="#f1c27d"/>
+      <path d="M316 138 Q345 100 376 140 L370 168 L320 168 Z" fill="#451a03"/>
+      <path d="M300 180 Q345 170 390 180 L404 328 L286 328 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>
+      <path d="M384 206 L444 176" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/>
+      <!-- Test tube held up -->
+      <rect x="444" y="132" width="16" height="62" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+      <rect x="446" y="162" width="12" height="30" rx="5" fill="#38bdf8"/>
+      <!-- Rack of 3 test tubes -->
+      <rect x="515" y="285" width="110" height="40" rx="4" fill="#475569"/>
+      <rect x="530" y="250" width="14" height="58" rx="6" fill="#bfdbfe" stroke="#0284c7" stroke-width="2"/>
+      <rect x="562" y="250" width="14" height="58" rx="6" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+      <rect x="594" y="250" width="14" height="58" rx="6" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+    
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.09" />
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" />
+  
+      <rect x="0" y="280" width="800" height="220" fill="#475569"/>
+      <line x1="0" y1="395" x2="800" y2="395" stroke="#facc15" stroke-width="6" stroke-dasharray="28 18"/>
+      <!-- Yellow barricade -->
+      <rect x="525" y="265" width="190" height="44" rx="4" fill="#facc15" stroke="#1e293b" stroke-width="4"/>
+      <rect x="545" y="309" width="12" height="58" fill="#334155"/>
+      <rect x="685" y="309" width="12" height="58" fill="#334155"/>
+      <!-- Row of orange traffic cones -->
+      
+        <polygon points="125,280 97,362 153,362" fill="#f97316"/>
+        <polygon points="113,315 137,315 143,334 107,334" fill="#ffffff"/>
+        <rect x="93" y="360" width="64" height="10" rx="3" fill="#ea580c"/>
+        <polygon points="235,280 207,362 263,362" fill="#f97316"/>
+        <polygon points="223,315 247,315 253,334 217,334" fill="#ffffff"/>
+        <rect x="203" y="360" width="64" height="10" rx="3" fill="#ea580c"/>
+        <polygon points="345,280 317,362 373,362" fill="#f97316"/>
+        <polygon points="333,315 357,315 363,334 327,334" fill="#ffffff"/>
+        <rect x="313" y="360" width="64" height="10" rx="3" fill="#ea580c"/>
+        <polygon points="455,280 427,362 483,362" fill="#f97316"/>
+        <polygon points="443,315 467,315 473,334 437,334" fill="#ffffff"/>
+        <rect x="423" y="360" width="64" height="10" rx="3" fill="#ea580c"/>
+    
+</svg>

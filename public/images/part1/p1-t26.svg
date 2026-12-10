@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.09" />
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" />
+  
+      <rect x="0" y="385" width="800" height="115" fill="#e2e8f0"/>
+      <!-- Garment rack -->
+      <rect x="135" y="135" width="530" height="12" rx="4" fill="#475569"/>
+      <rect x="145" y="147" width="12" height="260" fill="#475569"/>
+      <rect x="643" y="147" width="12" height="260" fill="#475569"/>
+      <rect x="115" y="400" width="570" height="12" rx="4" fill="#334155"/>
+      <!-- Hanging coats -->
+      
+        <path d="M217 147 L195 172 L239 172 Z" fill="none" stroke="#92400e" stroke-width="3"/>
+        <rect x="185" y="172" width="66" height="165" rx="10" fill="#1e3a8a"/>
+        <path d="M307 147 L285 172 L329 172 Z" fill="none" stroke="#92400e" stroke-width="3"/>
+        <rect x="275" y="172" width="66" height="165" rx="10" fill="#0f766e"/>
+        <path d="M397 147 L375 172 L419 172 Z" fill="none" stroke="#92400e" stroke-width="3"/>
+        <rect x="365" y="172" width="66" height="165" rx="10" fill="#92400e"/>
+        <path d="M487 147 L465 172 L509 172 Z" fill="none" stroke="#92400e" stroke-width="3"/>
+        <rect x="455" y="172" width="66" height="165" rx="10" fill="#334155"/>
+        <path d="M577 147 L555 172 L599 172 Z" fill="none" stroke="#92400e" stroke-width="3"/>
+        <rect x="545" y="172" width="66" height="165" rx="10" fill="#be123c"/>
+    
+</svg>

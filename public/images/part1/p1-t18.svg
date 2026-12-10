@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.09" />
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" />
+  <rect x="0" y="390" width="800" height="110" fill="#e2e8f0"/>
+  <!-- Metal filing cabinet with open top drawer -->
+  <rect x="445" y="150" width="165" height="265" rx="6" fill="#94a3b8" stroke="#475569" stroke-width="4"/>
+  <rect x="385" y="162" width="145" height="56" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+  <rect x="435" y="146" width="24" height="34" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+  <rect x="462" y="146" width="24" height="34" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+  <rect x="462" y="232" width="130" height="48" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+  <rect x="462" y="294" width="130" height="48" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+  <!-- Woman placing a manila folder into the open drawer -->
+  <circle cx="315" cy="142" r="27" fill="#f1c27d"/>
+  <rect x="282" y="175" width="66" height="114" rx="14" fill="#1e3a8a"/>
+  <rect x="290" y="289" width="22" height="120" rx="8" fill="#0f172a"/>
+  <rect x="320" y="289" width="22" height="120" rx="8" fill="#0f172a"/>
+  <path d="M344 198 L398 164" stroke="#1e3a8a" stroke-width="16" stroke-linecap="round"/>
+  <rect x="394" y="132" width="32" height="44" rx="2" transform="rotate(14 410 154)" fill="#fde047" stroke="#b45309" stroke-width="2.5"/>
+  <circle cx="398" cy="164" r="9" fill="#f1c27d"/>
+  <!-- Man holding folders -->
+  <circle cx="175" cy="148" r="27" fill="#e0ac69"/>
+  <rect x="142" y="180" width="66" height="112" rx="14" fill="#475569"/>
+  <rect x="150" y="292" width="22" height="118" rx="8" fill="#1e293b"/>
+  <rect x="180" y="292" width="22" height="118" rx="8" fill="#1e293b"/>
+  <rect x="195" y="218" width="54" height="42" rx="3" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+</svg>

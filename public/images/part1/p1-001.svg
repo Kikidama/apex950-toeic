@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.09" />
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" />
+  
+      <rect x="0" y="340" width="800" height="160" fill="#e2e8f0"/>
+      <rect x="500" y="55" width="210" height="190" rx="8" fill="#dbeafe" stroke="#94a3b8" stroke-width="5"/>
+      <line x1="500" y1="100" x2="710" y2="100" stroke="#94a3b8" stroke-width="2"/>
+      <line x1="500" y1="140" x2="710" y2="140" stroke="#94a3b8" stroke-width="2"/>
+      <line x1="500" y1="180" x2="710" y2="180" stroke="#94a3b8" stroke-width="2"/>
+      <!-- Office chair -->
+      <rect x="200" y="210" width="95" height="135" rx="18" fill="#334155"/>
+      <!-- Woman seated -->
+      <circle cx="270" cy="175" r="34" fill="#f1c27d"/>
+      <path d="M236 172 Q250 128 292 142 Q312 152 302 182 Q290 156 268 158 Q248 160 236 172 Z" fill="#1e293b"/>
+      <path d="M232 215 Q270 205 312 222 L322 330 L225 330 Z" fill="#1e3a8a"/>
+      <!-- Both arms & hands typing on laptop keyboard -->
+      <path d="M272 246 L352 294 L384 294" stroke="#172554" stroke-width="20" stroke-linecap="round" fill="none"/>
+      <circle cx="386" cy="294" r="8" fill="#f1c27d"/>
+      <path d="M292 238 L374 290 L410 292" stroke="#1e3a8a" stroke-width="20" stroke-linecap="round" fill="none"/>
+      <circle cx="412" cy="292" r="8" fill="#f1c27d"/>
+      <!-- Wooden desk -->
+      <rect x="160" y="310" width="510" height="24" rx="5" fill="#b45309" filter="url(#sh)"/>
+      <rect x="190" y="334" width="22" height="145" fill="#92400e"/>
+      <rect x="618" y="334" width="22" height="145" fill="#92400e"/>
+      <!-- Open laptop -->
+      <rect x="375" y="298" width="128" height="12" rx="3" fill="#64748b"/>
+      <polygon points="485,298 518,215 530,218 498,298" fill="#475569"/>
+      <polygon points="488,295 516,222 522,224 494,295" fill="#bfdbfe"/>
+      <!-- White coffee mug -->
+      <rect x="555" y="274" width="34" height="36" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+      <path d="M589 282 Q603 282 603 292 Q603 302 589 302" fill="none" stroke="#cbd5e1" stroke-width="4"/>
+    
+</svg>

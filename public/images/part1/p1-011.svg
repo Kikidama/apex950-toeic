@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.09" />
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" />
+  
+      <rect x="0" y="380" width="800" height="120" fill="#d6d3d1"/>
+      <!-- Steel frame building in background -->
+      <rect x="530" y="65" width="190" height="315" fill="none" stroke="#94a3b8" stroke-width="6"/>
+      <line x1="530" y1="150" x2="720" y2="150" stroke="#94a3b8" stroke-width="5"/>
+      <line x1="530" y1="245" x2="720" y2="245" stroke="#94a3b8" stroke-width="5"/>
+      <line x1="625" y1="65" x2="625" y2="380" stroke="#94a3b8" stroke-width="5"/>
+      <!-- Engineer 1 (left) -->
+      <circle cx="245" cy="148" r="28" fill="#e0ac69"/>
+      <path d="M214 142 Q245 104 276 142 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+      <rect x="210" y="182" width="70" height="122" rx="14" fill="#ea580c"/>
+      <rect x="218" y="304" width="24" height="125" rx="8" fill="#1e293b"/>
+      <rect x="250" y="304" width="24" height="125" rx="8" fill="#1e293b"/>
+      <!-- Engineer 2 (right) -->
+      <circle cx="485" cy="150" r="28" fill="#f1c27d"/>
+      <path d="M454 144 Q485 106 516 144 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+      <rect x="450" y="184" width="70" height="120" rx="14" fill="#0369a1"/>
+      <rect x="458" y="304" width="24" height="125" rx="8" fill="#334155"/>
+      <rect x="490" y="304" width="24" height="125" rx="8" fill="#334155"/>
+      <!-- Both engineers' arms holding the unfolded blueprint flat -->
+      <path d="M272 214 L290 264" stroke="#ea580c" stroke-width="18" stroke-linecap="round"/>
+      <path d="M456 214 L442 264" stroke="#0369a1" stroke-width="18" stroke-linecap="round"/>
+      <!-- Unfolded blueprint held between them -->
+      <polygon points="278,242 452,242 465,305 265,305" fill="#eff6ff" stroke="#2563eb" stroke-width="3" filter="url(#sh)"/>
+      <rect x="295" y="256" width="60" height="36" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+      <rect x="372" y="256" width="68" height="36" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+    
+</svg>

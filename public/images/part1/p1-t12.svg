@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.09" />
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" />
+  
+      <rect x="0" y="380" width="800" height="120" fill="#86efac"/>
+      <!-- Tall green hedge -->
+      <rect x="405" y="185" width="320" height="200" rx="18" fill="#15803d"/>
+      <circle cx="445" cy="195" r="32" fill="#16a34a"/>
+      <circle cx="525" cy="190" r="34" fill="#16a34a"/>
+      <circle cx="615" cy="192" r="32" fill="#16a34a"/>
+      <circle cx="690" cy="196" r="30" fill="#16a34a"/>
+      <!-- Gardener -->
+      <circle cx="290" cy="150" r="28" fill="#e0ac69"/>
+      <rect x="254" y="184" width="72" height="114" rx="14" fill="#65a30d"/>
+      <rect x="262" y="298" width="24" height="115" rx="8" fill="#475569"/>
+      <rect x="294" y="298" width="24" height="115" rx="8" fill="#475569"/>
+      <path d="M320 212 L392 204" stroke="#65a30d" stroke-width="18" stroke-linecap="round"/>
+      <!-- Hedge clippers -->
+      <polygon points="392,196 462,188 462,212 392,208" fill="#94a3b8" stroke="#334155" stroke-width="3"/>
+    
+</svg>

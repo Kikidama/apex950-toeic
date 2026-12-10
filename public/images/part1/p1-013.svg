@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.09" />
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" />
+  
+      <rect x="0" y="340" width="800" height="160" fill="#e2e8f0"/>
+      <!-- Presentation screen -->
+      <rect x="230" y="45" width="340" height="150" rx="8" fill="#ffffff" stroke="#475569" stroke-width="8" filter="url(#sh)"/>
+      <!-- Back chairs -->
+      <rect x="215" y="210" width="64" height="72" rx="14" fill="#1e293b"/>
+      <rect x="368" y="210" width="64" height="72" rx="14" fill="#1e293b"/>
+      <rect x="520" y="210" width="64" height="72" rx="14" fill="#1e293b"/>
+      <!-- Conference table -->
+      <polygon points="150,275 650,275 700,365 100,365" fill="#b45309" stroke="#78350f" stroke-width="4" filter="url(#sh)"/>
+      <!-- Closed laptops & water bottles on table -->
+      <rect x="220" y="290" width="62" height="16" rx="3" fill="#94a3b8"/>
+      <rect x="370" y="290" width="62" height="16" rx="3" fill="#94a3b8"/>
+      <rect x="518" y="290" width="62" height="16" rx="3" fill="#94a3b8"/>
+      <rect x="296" y="278" width="12" height="28" rx="4" fill="#38bdf8"/>
+      <rect x="446" y="278" width="12" height="28" rx="4" fill="#38bdf8"/>
+      <rect x="594" y="278" width="12" height="28" rx="4" fill="#38bdf8"/>
+      <!-- Front chairs -->
+      <rect x="200" y="348" width="76" height="86" rx="16" fill="#0f172a"/>
+      <rect x="362" y="348" width="76" height="86" rx="16" fill="#0f172a"/>
+      <rect x="524" y="348" width="76" height="86" rx="16" fill="#0f172a"/>
+    
+</svg>

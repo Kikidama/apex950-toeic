@@ -1,0 +1,372 @@
+[
+  {
+    "externalId": "sample-a1",
+    "part": 5,
+    "reservedMockSlot": 2,
+    "difficulty": 750,
+    "category": "word_families",
+    "trapType": "part_of_speech_decoy",
+    "grammarSlug": "word-families",
+    "prompt": "The newly hired logistics coordinator demonstrated remarkable _____ in renegotiating freight tariffs across three European ports.",
+    "options": [
+      {
+        "key": "A",
+        "text": "resourceful"
+      },
+      {
+        "key": "B",
+        "text": "resourcefully"
+      },
+      {
+        "key": "C",
+        "text": "resources"
+      },
+      {
+        "key": "D",
+        "text": "resourcefulness"
+      }
+    ],
+    "correctOption": "D",
+    "explanationFr": "Après « demonstrated remarkable », on désigne une qualité professionnelle : le nom abstrait indénombrable « resourcefulness » (ingéniosité / débrouillardise).",
+    "distractorExplanations": {
+      "A": "Faux : « resourceful » est un adjectif, impossible sans nom noyau derrière lui.",
+      "B": "Faux : « resourcefully » est un adverbe, il ne peut pas être COD de « demonstrated ».",
+      "D": "Correct : « remarkable resourcefulness in + V-ing » est parfaitement idiomatique.",
+      "C": "Faux : « resources » désigne des moyens matériels ou financiers, pas une qualité démontrée."
+    },
+    "targetTimeSec": 20
+  },
+  {
+    "externalId": "sample-a2",
+    "part": 5,
+    "reservedMockSlot": 3,
+    "difficulty": 900,
+    "category": "word_families",
+    "trapType": "part_of_speech_decoy",
+    "grammarSlug": "word-families",
+    "prompt": "Revised customs inspections at the northern border proved _____ costly for perishable-goods exporters during the fourth quarter.",
+    "options": [
+      {
+        "key": "A",
+        "text": "disproportion"
+      },
+      {
+        "key": "B",
+        "text": "disproportionate"
+      },
+      {
+        "key": "C",
+        "text": "disproportionately"
+      },
+      {
+        "key": "D",
+        "text": "proportioned"
+      }
+    ],
+    "correctOption": "C",
+    "explanationFr": "Le verbe d'état « proved » possède déjà son attribut adjectival (« costly »). Le mot manquant modifie cet adjectif : il faut donc l'adverbe « disproportionately ».",
+    "distractorExplanations": {
+      "A": "Faux : nom abstrait, impossible devant l'adjectif « costly ».",
+      "B": "Faux : piège après « proved » ; deux adjectifs juxtaposés ne conviennent pas quand le premier quantifie le second.",
+      "C": "Correct : « proved disproportionately costly » est une collocation business exacte.",
+      "D": "Faux : participe passé/adjectif au sens opposé et syntaxiquement invalide devant « costly »."
+    },
+    "targetTimeSec": 20
+  },
+  {
+    "externalId": "sample-b1",
+    "part": 5,
+    "reservedMockSlot": 3,
+    "difficulty": 750,
+    "category": "verb_forms",
+    "trapType": "gerund_vs_infinitive",
+    "grammarSlug": "verb-forms",
+    "prompt": "All laboratory technicians are required to keep the calibration logs _____ throughout the quarterly safety audit.",
+    "options": [
+      {
+        "key": "A",
+        "text": "update"
+      },
+      {
+        "key": "B",
+        "text": "updating"
+      },
+      {
+        "key": "C",
+        "text": "updated"
+      },
+      {
+        "key": "D",
+        "text": "to update"
+      }
+    ],
+    "correctOption": "C",
+    "explanationFr": "Dans la structure « keep + COD (the calibration logs) + attribut passif », les registres sont tenus à jour → participe passé « updated ».",
+    "distractorExplanations": {
+      "A": "Faux : base verbale impossible après « keep + COD ».",
+      "B": "Faux : piège du réflexe « keep + V-ing » ; ici « calibration logs » subit l'action (un registre ne se met pas à jour tout seul).",
+      "C": "Correct : « keep the calibration logs updated » respecte le sens passif exact.",
+      "D": "Faux : « keep » ne se construit pas avec l'infinitif « to update »."
+    },
+    "targetTimeSec": 20
+  },
+  {
+    "externalId": "sample-b2",
+    "part": 5,
+    "reservedMockSlot": null,
+    "difficulty": 950,
+    "category": "verb_forms",
+    "trapType": "mandative_subjunctive",
+    "grammarSlug": "subjunctive",
+    "prompt": "The revised procurement charter stipulates that any single-source contract exceeding $250,000 _____ by two independent vice presidents prior to execution.",
+    "options": [
+      {
+        "key": "A",
+        "text": "is countersigned"
+      },
+      {
+        "key": "B",
+        "text": "be countersigned"
+      },
+      {
+        "key": "C",
+        "text": "countersigns"
+      },
+      {
+        "key": "D",
+        "text": "will be countersigned"
+      }
+    ],
+    "correctOption": "B",
+    "explanationFr": "Après un verbe d'exigence contractuelle (« stipulate that »), l'anglais formel testé au TOEIC niveau 950 impose le subjonctif mandatif passif : « be + participe passé ».",
+    "distractorExplanations": {
+      "A": "Faux : indicatif présent, parfois toléré en britannique courant mais exclu par le standard formel TOEIC après « stipulates that ».",
+      "B": "Correct : « stipulates that ... be countersigned » est la forme mandative formelle exacte.",
+      "C": "Faux : voix active impossible (un contrat ne contresigne pas lui-même).",
+      "D": "Faux : futur de l'indicatif, non conforme à la structure mandative attendue."
+    },
+    "targetTimeSec": 20
+  },
+  {
+    "externalId": "sample-c1",
+    "part": 5,
+    "reservedMockSlot": 1,
+    "difficulty": 600,
+    "category": "pronouns",
+    "trapType": "part_of_speech_decoy",
+    "grammarSlug": "pronouns",
+    "prompt": "Because the client's server migration ran past midnight, the two network engineers completed the final security checks by _____.",
+    "options": [
+      {
+        "key": "A",
+        "text": "they"
+      },
+      {
+        "key": "B",
+        "text": "them"
+      },
+      {
+        "key": "C",
+        "text": "their"
+      },
+      {
+        "key": "D",
+        "text": "themselves"
+      }
+    ],
+    "correctOption": "D",
+    "explanationFr": "La locution « by + pronom réfléchi » signifie « seuls / sans aide extérieure ». Le sujet « the two network engineers » est pluriel → « themselves ».",
+    "distractorExplanations": {
+      "A": "Faux : pronom sujet, impossible après la préposition « by ».",
+      "B": "Faux : « by them » renverrait à d'autres personnes ou à un complément d'agent passif.",
+      "C": "Faux : déterminant possessif qui exige un nom à sa suite.",
+      "D": "Correct : « by themselves » renvoie au sujet pluriel « engineers »."
+    },
+    "targetTimeSec": 20
+  },
+  {
+    "externalId": "sample-c2",
+    "part": 5,
+    "reservedMockSlot": 1,
+    "difficulty": 900,
+    "category": "pronouns",
+    "trapType": "part_of_speech_decoy",
+    "grammarSlug": "pronouns",
+    "prompt": "Both warehouse management suites include automated barcode tracking, yet _____ supports multi-currency customs invoicing out of the box.",
+    "options": [
+      {
+        "key": "A",
+        "text": "neither"
+      },
+      {
+        "key": "B",
+        "text": "none"
+      },
+      {
+        "key": "C",
+        "text": "either"
+      },
+      {
+        "key": "D",
+        "text": "both"
+      }
+    ],
+    "correctOption": "A",
+    "explanationFr": "On compare exactement deux logiciels (« Both ») avec une opposition (« yet ») et un verbe singulier affirmatif (« supports ») → « neither » (aucun des deux).",
+    "distractorExplanations": {
+      "A": "Correct : « neither » s'emploie pour 2 éléments et commande le singulier « supports ».",
+      "B": "Faux : « none » s'emploie à partir de 3 éléments.",
+      "C": "Faux : « either » a un sens positif/alternatif incompatible avec l'opposition « yet ».",
+      "D": "Faux : « both » exige un verbe pluriel (« support ») et contredit « yet »."
+    },
+    "targetTimeSec": 20
+  },
+  {
+    "externalId": "sample-d1",
+    "part": 5,
+    "reservedMockSlot": 1,
+    "difficulty": 750,
+    "category": "prep_vs_conj",
+    "trapType": "prep_vs_conj",
+    "grammarSlug": "prepositions-vs-conjunctions",
+    "prompt": "_____ the municipal transit authority expanded evening bus frequency, downtown parking occupancy remained near capacity.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Despite"
+      },
+      {
+        "key": "B",
+        "text": "Because of"
+      },
+      {
+        "key": "C",
+        "text": "Owing to"
+      },
+      {
+        "key": "D",
+        "text": "Even though"
+      }
+    ],
+    "correctOption": "D",
+    "explanationFr": "Le segment qui suit est une proposition complète (sujet + verbe conjugué « expanded ») exprimant une concession → conjonction « Even though ».",
+    "distractorExplanations": {
+      "A": "Faux : « Despite » est une préposition (+ groupe nominal uniquement).",
+      "D": "Correct : « Even though » introduit une subordonnée de concession.",
+      "C": "Faux : « Owing to » est une préposition de cause (+ nom).",
+      "B": "Faux : « Because of » est une préposition de cause (+ nom)."
+    },
+    "targetTimeSec": 20
+  },
+  {
+    "externalId": "sample-d2",
+    "part": 5,
+    "reservedMockSlot": null,
+    "difficulty": 950,
+    "category": "prep_vs_conj",
+    "trapType": "prep_vs_conj",
+    "grammarSlug": "connectors",
+    "prompt": "The consortium agreed to extend the joint-venture lease for three additional years, _____ that annual rent adjustments remain capped at two percent.",
+    "options": [
+      {
+        "key": "A",
+        "text": "notwithstanding"
+      },
+      {
+        "key": "B",
+        "text": "barring"
+      },
+      {
+        "key": "C",
+        "text": "on condition"
+      },
+      {
+        "key": "D",
+        "text": "whereas"
+      }
+    ],
+    "correctOption": "C",
+    "explanationFr": "La présence de « that » + le subjonctif « remain » + le sens conditionnel imposent la locution conjonctive « on condition that » (« à condition que »).",
+    "distractorExplanations": {
+      "A": "Faux : « notwithstanding » exprime la concession (« malgré »), contraire au sens voulu.",
+      "B": "Faux : « barring » est une préposition (« sauf / à moins de + nom »), incompatible avec « that + proposition ».",
+      "C": "Correct : « on condition that » introduit exactement la condition du renouvellement de bail.",
+      "D": "Faux : « whereas » est une conjonction d'opposition qui ne se construit jamais avec « that »."
+    },
+    "targetTimeSec": 20
+  },
+  {
+    "externalId": "sample-e1",
+    "part": 5,
+    "reservedMockSlot": 2,
+    "difficulty": 750,
+    "category": "business_vocab",
+    "trapType": "collocation_nuance",
+    "grammarSlug": "business-collocations",
+    "prompt": "To prevent unauthorized transfers, the treasury department must _____ every wire instruction above $50,000 before releasing funds.",
+    "options": [
+      {
+        "key": "A",
+        "text": "authorize"
+      },
+      {
+        "key": "B",
+        "text": "accredit"
+      },
+      {
+        "key": "C",
+        "text": "entitle"
+      },
+      {
+        "key": "D",
+        "text": "empower"
+      }
+    ],
+    "correctOption": "A",
+    "explanationFr": "Les quatre verbes relèvent du champ « donner un pouvoir / une autorisation », mais seul « authorize » prend une opération financière (« wire instruction ») comme COD direct.",
+    "distractorExplanations": {
+      "A": "Correct : « authorize a wire instruction » est la collocation bancaire standard.",
+      "B": "Faux : « accredit » s'applique à une institution, un laboratoire ou un délégué.",
+      "C": "Faux : « entitle » s'emploie avec une personne (« entitle sb to sth »).",
+      "D": "Faux : « empower » signifie habiliter une personne ou une équipe, jamais un ordre de virement."
+    },
+    "targetTimeSec": 20
+  },
+  {
+    "externalId": "sample-e2",
+    "part": 5,
+    "reservedMockSlot": null,
+    "difficulty": 950,
+    "category": "business_vocab",
+    "trapType": "collocation_nuance",
+    "grammarSlug": "business-collocations",
+    "prompt": "Although the regional logistics director presented a detailed risk assessment, the executive board voted to _____ her objections and proceed with the summer launch.",
+    "options": [
+      {
+        "key": "A",
+        "text": "overrule"
+      },
+      {
+        "key": "B",
+        "text": "repeal"
+      },
+      {
+        "key": "C",
+        "text": "revoke"
+      },
+      {
+        "key": "D",
+        "text": "retract"
+      }
+    ],
+    "correctOption": "A",
+    "explanationFr": "En anglais de gouvernance d'entreprise, « overrule someone's objections » signifie rejeter officiellement des objections en exerçant une autorité hiérarchique supérieure.",
+    "distractorExplanations": {
+      "A": "Correct : « overrule her objections » est la collocation juridique et executive exacte.",
+      "B": "Faux : « repeal » s'applique à l'abrogation d'une loi ou d'un règlement législatif.",
+      "C": "Faux : « revoke » signifie révoquer une licence, un permis ou un accès déjà accordé.",
+      "D": "Faux : « retract » signifie retirer ses propres propos ou sa propre offre."
+    },
+    "targetTimeSec": 20
+  }
+]

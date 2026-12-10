@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.09" />
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" />
+  
+      <rect x="0" y="370" width="800" height="130" fill="#e2e8f0"/>
+      <!-- Whiteboard -->
+      <rect x="240" y="75" width="460" height="240" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="8" filter="url(#sh)"/>
+      <rect x="270" y="315" width="400" height="12" rx="4" fill="#cbd5e1"/>
+      <!-- Written lines & chart on board -->
+      <line x1="295" y1="130" x2="490" y2="130" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+      <line x1="295" y1="165" x2="445" y2="165" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+      <line x1="295" y1="198" x2="420" y2="198" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+      <polyline points="520,255 560,215 600,230 650,155" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
+      <!-- Standing man -->
+      <circle cx="245" cy="145" r="30" fill="#e0ac69"/>
+      <path d="M218 135 Q245 105 274 135 Q260 124 245 125 Q230 124 218 135 Z" fill="#334155"/>
+      <rect x="208" y="180" width="76" height="120" rx="16" fill="#60a5fa"/>
+      <rect x="215" y="295" width="28" height="150" rx="8" fill="#1e293b"/>
+      <rect x="250" y="295" width="28" height="150" rx="8" fill="#1e293b"/>
+      <!-- Right arm holding black marker writing -->
+      <path d="M276 200 L355 180 L418 196" stroke="#60a5fa" stroke-width="20" stroke-linecap="round" fill="none"/>
+      <circle cx="420" cy="196" r="8" fill="#e0ac69"/>
+      <line x1="418" y1="194" x2="440" y2="198" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/>
+    
+</svg>

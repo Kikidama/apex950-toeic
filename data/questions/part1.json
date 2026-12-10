@@ -1,0 +1,3554 @@
+[
+  {
+    "externalId": "p1-001",
+    "reservedMockSlot": 1,
+    "difficulty": 600,
+    "category": "photo_action",
+    "trapType": "word_repetition",
+    "accent": "US",
+    "imageUrl": "/images/part1/p1-001.svg",
+    "imageAltFr": "Une femme assise à un bureau tape sur un ordinateur portable avec une tasse de café à côté.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "She's drinking from a coffee mug."
+      },
+      {
+        "key": "B",
+        "text": "She's adjusting the window blinds behind her desk."
+      },
+      {
+        "key": "C",
+        "text": "She's typing on a laptop computer."
+      },
+      {
+        "key": "D",
+        "text": "She's putting on a dark blazer over her blouse."
+      }
+    ],
+    "correctOption": "C",
+    "explanationFr": "La femme a les deux mains sur le clavier d'un ordinateur portable ouvert : elle est en train de taper. La phrase C décrit exactement l'action visible.",
+    "distractorExplanations": {
+      "A": "Piège de répétition de mot : la tasse (« mug ») est bien sur le bureau, mais la femme ne boit pas. Ses deux mains sont sur le clavier.",
+      "B": "Mauvaise action : il y a bien des stores (« blinds ») derrière son bureau, mais elle ne les touche pas. Ses mains restent sur le clavier.",
+      "C": "Correct : « typing on a laptop computer » correspond aux deux mains posées sur le clavier de l'ordinateur ouvert.",
+      "D": "Piège classique « putting on » (action d'enfiler) contre « wearing » (état) : elle porte déjà le blazer, elle n'est pas en train de l'enfiler. Les détails ajoutés (couleur, chemisier) rendent la phrase plausible, mais l'action reste fausse."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "male",
+        "accent": "UK",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "female",
+        "accent": "US",
+        "text": "A. She's drinking from a coffee mug.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "female",
+        "accent": "US",
+        "text": "B. She's adjusting the window blinds behind her desk.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "female",
+        "accent": "US",
+        "text": "C. She's typing on a laptop computer.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "female",
+        "accent": "US",
+        "text": "D. She's putting on a dark blazer over her blouse.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-002",
+    "reservedMockSlot": 2,
+    "difficulty": 600,
+    "category": "photo_action",
+    "trapType": "wrong_action",
+    "accent": "UK",
+    "imageUrl": "/images/part1/p1-002.svg",
+    "imageAltFr": "Un homme debout devant un tableau blanc écrit avec un marqueur noir.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "He's writing on a whiteboard."
+      },
+      {
+        "key": "B",
+        "text": "He's erasing some notes from the board."
+      },
+      {
+        "key": "C",
+        "text": "He's addressing an audience."
+      },
+      {
+        "key": "D",
+        "text": "He's hanging a board on the wall."
+      }
+    ],
+    "correctOption": "A",
+    "explanationFr": "L'homme fait face au tableau blanc, le bras droit levé, et trace des lignes avec un marqueur noir. Il est donc en train d'écrire sur le tableau.",
+    "distractorExplanations": {
+      "A": "Correct : il tient un marqueur et trace des lignes sur le tableau blanc.",
+      "B": "Mauvaise action : il écrit, il n'efface pas. Il tient un marqueur, pas une brosse.",
+      "C": "Détail faux : personne d'autre n'est présent, il n'y a donc aucun public. En plus, il tourne le dos à la salle.",
+      "D": "Mauvaise action : le tableau est déjà fixé au mur. L'homme ne l'installe pas."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "female",
+        "accent": "US",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "A. He's writing on a whiteboard.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "B. He's erasing some notes from the board.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "C. He's addressing an audience.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "D. He's hanging a board on the wall.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-003",
+    "reservedMockSlot": 3,
+    "difficulty": 600,
+    "category": "photo_action",
+    "trapType": "word_repetition",
+    "accent": "AU",
+    "imageUrl": "/images/part1/p1-003.svg",
+    "imageAltFr": "Une cuisinière en tablier blanc découpe des carottes sur une planche en bois.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "The chef is washing a cutting board."
+      },
+      {
+        "key": "B",
+        "text": "The chef is peeling some potatoes over a sink."
+      },
+      {
+        "key": "C",
+        "text": "The chef is cutting some vegetables."
+      },
+      {
+        "key": "D",
+        "text": "The chef is hanging pots on a rack."
+      }
+    ],
+    "correctOption": "C",
+    "explanationFr": "La cheffe tient un couteau dans la main droite et tranche des carottes sur une planche à découper. « Cutting some vegetables » est une reformulation fidèle, et la reformulation par un terme générique est typique des bonnes réponses du TOEIC.",
+    "distractorExplanations": {
+      "D": "Piège de répétition de mots : les casseroles (« pots ») et le support (« rack ») sont visibles, mais ils sont déjà suspendus. Elle ne les accroche pas.",
+      "B": "Détail faux : elle tranche des carottes sur une planche en bois. Elle n'épluche pas de pommes de terre et ne se tient pas au-dessus d'un évier. Le son proche entre « pots » et « potatoes » renforce le piège.",
+      "A": "Piège de répétition : la planche (« cutting board ») est présente, mais elle sert à couper, pas à être lavée.",
+      "C": "Correct : elle coupe des carottes (des légumes) au couteau."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "male",
+        "accent": "CA",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "A. The chef is washing a cutting board.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "B. The chef is peeling some potatoes over a sink.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "C. The chef is cutting some vegetables.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "D. The chef is hanging pots on a rack.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-004",
+    "reservedMockSlot": 2,
+    "difficulty": 750,
+    "category": "photo_action",
+    "trapType": "word_repetition",
+    "accent": "CA",
+    "imageUrl": "/images/part1/p1-004.svg",
+    "imageAltFr": "Un manutentionnaire en gilet jaune et casque pousse un diable chargé de cartons dans un entrepôt.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "A worker is stacking boxes on a high metal shelf."
+      },
+      {
+        "key": "B",
+        "text": "A worker is moving boxes with a hand truck."
+      },
+      {
+        "key": "C",
+        "text": "A worker is loading boxes onto the back of a delivery truck."
+      },
+      {
+        "key": "D",
+        "text": "A worker is taking off his hard hat."
+      }
+    ],
+    "correctOption": "B",
+    "explanationFr": "L'ouvrier avance dans l'allée en poussant un diable métallique chargé de trois cartons. Il déplace donc des cartons à l'aide d'un diable (« hand truck »).",
+    "distractorExplanations": {
+      "A": "Mauvaise action : il y a des étagères et des cartons, mais il ne pose rien sur une étagère haute. Les cartons restent empilés sur le diable.",
+      "B": "Correct : il pousse un diable chargé de cartons, donc il les déplace.",
+      "C": "Piège de répétition sur « truck » : il s'agit d'un diable (« hand truck »), pas d'un camion de livraison, et aucun véhicule n'est visible dans l'entrepôt. Il ne charge rien : il pousse un chargement déjà en place.",
+      "D": "Piège « taking off » contre « wearing » : il porte son casque, il ne l'enlève pas."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "female",
+        "accent": "AU",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "male",
+        "accent": "CA",
+        "text": "A. A worker is stacking boxes on a high metal shelf.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "male",
+        "accent": "CA",
+        "text": "B. A worker is moving boxes with a hand truck.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "male",
+        "accent": "CA",
+        "text": "C. A worker is loading boxes onto the back of a delivery truck.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "male",
+        "accent": "CA",
+        "text": "D. A worker is taking off his hard hat.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-005",
+    "reservedMockSlot": 3,
+    "difficulty": 750,
+    "category": "photo_action",
+    "trapType": "homophone",
+    "accent": "US",
+    "imageUrl": "/images/part1/p1-005.svg",
+    "imageAltFr": "Une femme debout devant un photocopieur soulève le capot pour placer une feuille sur la vitre.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "A woman is placing a document on a copier."
+      },
+      {
+        "key": "B",
+        "text": "A woman is closing the lid of a machine after copying."
+      },
+      {
+        "key": "C",
+        "text": "A woman is pouring a cup of coffee."
+      },
+      {
+        "key": "D",
+        "text": "A woman is repairing a photocopier with a screwdriver."
+      }
+    ],
+    "correctOption": "A",
+    "explanationFr": "D'une main, la femme soulève le couvercle du photocopieur ; de l'autre, elle pose une feuille blanche sur la vitre du scanner. Elle place donc un document sur le copieur.",
+    "distractorExplanations": {
+      "C": "Piège de sonorité « copy / coffee » : il n'y a ni café ni tasse dans la scène.",
+      "B": "Action inversée : elle soulève le capot pour poser une feuille, donc elle l'ouvre avant de faire la copie. Elle ne le ferme pas une fois la copie terminée.",
+      "A": "Correct : elle pose une feuille de papier sur la vitre du photocopieur.",
+      "D": "Mauvaise action : rien n'indique une réparation et elle n'a aucun tournevis en main. Elle utilise simplement l'appareil."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "male",
+        "accent": "AU",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "female",
+        "accent": "US",
+        "text": "A. A woman is placing a document on a copier.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "female",
+        "accent": "US",
+        "text": "B. A woman is closing the lid of a machine after copying.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "female",
+        "accent": "US",
+        "text": "C. A woman is pouring a cup of coffee.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "female",
+        "accent": "US",
+        "text": "D. A woman is repairing a photocopier with a screwdriver.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-006",
+    "reservedMockSlot": 1,
+    "difficulty": 750,
+    "category": "photo_action",
+    "trapType": "wrong_action",
+    "accent": "UK",
+    "imageUrl": "/images/part1/p1-006.svg",
+    "imageAltFr": "Un homme assis sur un banc de parc lit un journal ouvert, une mallette posée à côté de lui.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "A man is reading a newspaper on a bench."
+      },
+      {
+        "key": "B",
+        "text": "A man is folding up a newspaper."
+      },
+      {
+        "key": "C",
+        "text": "A man is opening a leather briefcase on his lap."
+      },
+      {
+        "key": "D",
+        "text": "A man is putting on his glasses to read the paper."
+      }
+    ],
+    "correctOption": "A",
+    "explanationFr": "L'homme est assis sur un banc de parc et tient un journal ouvert à deux mains pour le lire. La phrase A décrit exactement la scène.",
+    "distractorExplanations": {
+      "A": "Correct : il lit un journal ouvert, assis sur un banc.",
+      "B": "Mauvaise action : le journal est ouvert et il le lit, il ne le replie pas.",
+      "C": "Piège de répétition : la mallette est posée à côté de lui sur le banc, pas sur ses genoux, et elle reste fermée. Ses deux mains tiennent le journal.",
+      "D": "Piège « putting on » contre « wearing » : il porte déjà ses lunettes et lit déjà le journal. Il n'est pas en train de les mettre."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "female",
+        "accent": "CA",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "A. A man is reading a newspaper on a bench.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "B. A man is folding up a newspaper.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "C. A man is opening a leather briefcase on his lap.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "D. A man is putting on his glasses to read the paper.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-007",
+    "reservedMockSlot": 1,
+    "difficulty": 600,
+    "category": "photo_action",
+    "trapType": "word_repetition",
+    "accent": "US",
+    "imageUrl": "/images/part1/p1-007.svg",
+    "imageAltFr": "Deux personnes en costume (un homme et une femme) se serrent la main dans le hall d'un immeuble.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "They're exchanging business cards."
+      },
+      {
+        "key": "B",
+        "text": "They're shaking hands in a lobby."
+      },
+      {
+        "key": "C",
+        "text": "They're sitting across from each other."
+      },
+      {
+        "key": "D",
+        "text": "The woman is shaking out her jacket."
+      }
+    ],
+    "correctOption": "B",
+    "explanationFr": "Les deux personnes, debout face à face au milieu d'un hall de bureaux vitré, se serrent la main. « They're shaking hands in a lobby » décrit exactement l'action et le lieu.",
+    "distractorExplanations": {
+      "A": "Faux. Il n'y a aucune carte de visite sur la photo : ils se serrent la main, ils n'échangent rien. C'est un piège sur l'action, car l'échange de cartes est une situation d'affaires typique.",
+      "C": "Faux. Ils sont debout, pas assis. C'est un piège sur la posture.",
+      "B": "Correct. C'est l'action principale, et le lieu (un hall de bureaux) est exact.",
+      "D": "Faux. Ce distracteur reprend le verbe « shaking » de la bonne réponse avec un tout autre sens (secouer une veste). C'est un piège de répétition de mot."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "female",
+        "accent": "UK",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "male",
+        "accent": "US",
+        "text": "A. They're exchanging business cards.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "male",
+        "accent": "US",
+        "text": "B. They're shaking hands in a lobby.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "male",
+        "accent": "US",
+        "text": "C. They're sitting across from each other.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "male",
+        "accent": "US",
+        "text": "D. The woman is shaking out her jacket.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-008",
+    "reservedMockSlot": 2,
+    "difficulty": 750,
+    "category": "photo_action",
+    "trapType": "wrong_action",
+    "accent": "AU",
+    "imageUrl": "/images/part1/p1-008.svg",
+    "imageAltFr": "Un serveur verse de l'eau d'une carafe dans le verre d'une cliente assise à une table de restaurant.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "The woman is pouring water into a pitcher."
+      },
+      {
+        "key": "B",
+        "text": "The woman is placing a glass on a shelf."
+      },
+      {
+        "key": "C",
+        "text": "A waiter is clearing dishes from the table."
+      },
+      {
+        "key": "D",
+        "text": "A server is filling a glass with water."
+      }
+    ],
+    "correctOption": "D",
+    "explanationFr": "Le serveur verse de l'eau avec une carafe dans un verre. « A server is filling a glass with water » reformule cette action avec un synonyme (server = waiter) et un autre verbe (fill = pour into), ce qui est typique du niveau 750.",
+    "distractorExplanations": {
+      "A": "Faux. Ce n'est pas la femme qui verse, c'est le serveur. De plus, l'eau va dans un verre, pas dans la carafe. Le distracteur inverse la personne et l'objet.",
+      "D": "Correct. Le serveur remplit d'eau un verre posé sur la table.",
+      "C": "Faux. Le serveur ne débarrasse pas la table, et aucune assiette n'est visible. C'est un faux verbe d'action dans un contexte de restaurant plausible.",
+      "B": "Faux. La femme est assise et regarde la scène. Elle ne pose rien, et il n'y a pas d'étagère."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "male",
+        "accent": "US",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "A. The woman is pouring water into a pitcher.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "B. The woman is placing a glass on a shelf.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "C. A waiter is clearing dishes from the table.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "D. A server is filling a glass with water.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-009",
+    "reservedMockSlot": 3,
+    "difficulty": 750,
+    "category": "photo_action",
+    "trapType": "homophone",
+    "accent": "CA",
+    "imageUrl": "/images/part1/p1-009.svg",
+    "imageAltFr": "Deux collègues assis côte à côte regardent un écran d'ordinateur tandis que la femme pointe l'écran.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "The man is painting a wall."
+      },
+      {
+        "key": "B",
+        "text": "They're standing next to a printer in the hallway."
+      },
+      {
+        "key": "C",
+        "text": "They're facing away from the computer screen."
+      },
+      {
+        "key": "D",
+        "text": "The woman is gesturing toward a monitor."
+      }
+    ],
+    "correctOption": "D",
+    "explanationFr": "La femme tend la main vers l'écran de l'ordinateur. « Gesturing toward a monitor » paraphrase « pointing at the screen ».",
+    "distractorExplanations": {
+      "A": "Faux. À l'oral, « painting » ressemble à « pointing », l'action réellement visible. Personne ne peint de mur. C'est un piège de sonorité proche.",
+      "B": "Faux. Les deux collègues sont assis à un bureau, pas debout dans un couloir, et il n'y a pas d'imprimante. La posture, l'objet et le lieu sont faux.",
+      "C": "Faux. Ils regardent tous les deux l'écran de l'ordinateur : ils ne lui tournent pas le dos.",
+      "D": "Correct. La femme désigne l'écran de la main."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "female",
+        "accent": "UK",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "male",
+        "accent": "CA",
+        "text": "A. The man is painting a wall.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "male",
+        "accent": "CA",
+        "text": "B. They're standing next to a printer in the hallway.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "male",
+        "accent": "CA",
+        "text": "C. They're facing away from the computer screen.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "male",
+        "accent": "CA",
+        "text": "D. The woman is gesturing toward a monitor.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-010",
+    "reservedMockSlot": 2,
+    "difficulty": 900,
+    "category": "photo_action",
+    "trapType": "wrong_action",
+    "accent": "UK",
+    "imageUrl": "/images/part1/p1-010.svg",
+    "imageAltFr": "Une réceptionniste derrière le comptoir d'un hôtel remet une carte magnétique à un client avec une valise à roulettes.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "The man is wheeling his luggage toward an elevator."
+      },
+      {
+        "key": "B",
+        "text": "A man is unzipping his suitcase."
+      },
+      {
+        "key": "C",
+        "text": "A receptionist is wiping down the counter."
+      },
+      {
+        "key": "D",
+        "text": "A guest is being given a key card."
+      }
+    ],
+    "correctOption": "D",
+    "explanationFr": "La réceptionniste remet une carte-clé au client. La bonne réponse décrit la scène du point de vue du client, au passif progressif (« is being given »). Cette forme est valide ici parce qu'une personne fait l'action. Le changement de sujet est typique du niveau 900.",
+    "distractorExplanations": {
+      "D": "Correct. Le client est en train de recevoir une carte-clé. Le passif « is being given » décrit une action en cours effectuée par la réceptionniste.",
+      "B": "Faux. La valise est debout à côté du client et fermée. Il ne l'ouvre pas : c'est un faux verbe d'action lié à un objet visible.",
+      "C": "Faux. Le mot « counter » est bien dans la scène, mais la réceptionniste tend une carte, elle ne nettoie pas le comptoir. C'est une répétition de mot associée à une fausse action.",
+      "A": "Faux. Le client est immobile devant le comptoir, sa valise à côté de lui, et il n'y a pas d'ascenseur. Le mouvement et le lieu sont faux."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "male",
+        "accent": "AU",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "female",
+        "accent": "UK",
+        "text": "A. The man is wheeling his luggage toward an elevator.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "female",
+        "accent": "UK",
+        "text": "B. A man is unzipping his suitcase.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "female",
+        "accent": "UK",
+        "text": "C. A receptionist is wiping down the counter.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "female",
+        "accent": "UK",
+        "text": "D. A guest is being given a key card.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-011",
+    "reservedMockSlot": 3,
+    "difficulty": 900,
+    "category": "photo_action",
+    "trapType": "wrong_action",
+    "accent": "US",
+    "imageUrl": "/images/part1/p1-011.svg",
+    "imageAltFr": "Deux ingénieurs coiffés de casques blancs examinent ensemble un grand plan déroulé sur un chantier.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "They're putting on safety helmets."
+      },
+      {
+        "key": "B",
+        "text": "They're looking over some plans."
+      },
+      {
+        "key": "C",
+        "text": "A blueprint is being rolled up."
+      },
+      {
+        "key": "D",
+        "text": "They're climbing up some scaffolding."
+      }
+    ],
+    "correctOption": "B",
+    "explanationFr": "Les deux ingénieurs tiennent un grand plan déplié et le regardent. « Looking over some plans » (examiner des plans) décrit précisément cette action, sans répéter le mot « blueprint ».",
+    "distractorExplanations": {
+      "A": "Faux. C'est le piège classique « wearing » (porter, un état) contre « putting on » (mettre, une action). Ils portent déjà leurs casques, ils ne sont pas en train de les mettre.",
+      "C": "Faux. Le plan est déplié et tenu ouvert, pas en train d'être roulé. Le passif progressif décrit une action qui n'a pas lieu.",
+      "B": "Correct. Ils examinent ensemble le plan déplié.",
+      "D": "Faux. Ils sont debout au sol, et il n'y a pas d'échafaudage. Ce distracteur utilise une action typique d'un chantier, mais elle est absente de la scène."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "female",
+        "accent": "CA",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "male",
+        "accent": "US",
+        "text": "A. They're putting on safety helmets.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "male",
+        "accent": "US",
+        "text": "B. They're looking over some plans.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "male",
+        "accent": "US",
+        "text": "C. A blueprint is being rolled up.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "male",
+        "accent": "US",
+        "text": "D. They're climbing up some scaffolding.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-012",
+    "reservedMockSlot": 1,
+    "difficulty": 750,
+    "category": "photo_action",
+    "trapType": "homophone",
+    "accent": "AU",
+    "imageUrl": "/images/part1/p1-012.svg",
+    "imageAltFr": "Une vendeuse remet un sac en papier kraft à un client par-dessus le comptoir d'une boutique.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Some bags are hanging on a rack beside the shop entrance."
+      },
+      {
+        "key": "B",
+        "text": "The man is backing away from the counter toward the exit door."
+      },
+      {
+        "key": "C",
+        "text": "A woman is folding paper behind the register."
+      },
+      {
+        "key": "D",
+        "text": "A shop assistant is passing a bag across a counter."
+      }
+    ],
+    "correctOption": "D",
+    "explanationFr": "La vendeuse, derrière le comptoir, tend un sac en papier par-dessus le comptoir au client. « Passing a bag across a counter » décrit exactement cette action, avec le synonyme « shop assistant » pour « store clerk ».",
+    "distractorExplanations": {
+      "D": "Correct. La vendeuse fait passer le sac au client par-dessus le comptoir.",
+      "B": "Faux. À l'oral, « backing » ressemble à « bag », le mot-clé de la scène. Le client reste immobile devant le comptoir : il ne recule pas vers la sortie. C'est un piège de sonorité proche.",
+      "C": "Faux. « Paper » reprend la matière du sac, mais la vendeuse ne plie pas de papier : elle tend un sac. Il n'y a pas non plus de caisse enregistreuse. C'est une répétition de mot associée à une fausse action.",
+      "A": "Faux. Le seul sac visible est celui que la vendeuse tend. Aucun sac n'est accroché à un portant, ni près de l'entrée ni ailleurs : ce détail est absent de la scène."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "male",
+        "accent": "UK",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "A. Some bags are hanging on a rack beside the shop entrance.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "B. The man is backing away from the counter toward the exit door.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "C. A woman is folding paper behind the register.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "D. A shop assistant is passing a bag across a counter.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-013",
+    "reservedMockSlot": 1,
+    "difficulty": 900,
+    "category": "photo_state",
+    "trapType": "passive_state_trap",
+    "accent": "US",
+    "imageUrl": "/images/part1/p1-013.svg",
+    "imageAltFr": "Salle de réunion vide avec des fauteuils noirs alignés autour d'une table en bois où sont posés des ordinateurs fermés et des bouteilles d'eau.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Some chairs are being arranged around a table."
+      },
+      {
+        "key": "B",
+        "text": "Some chairs have been positioned around a table."
+      },
+      {
+        "key": "C",
+        "text": "Some laptops have been left open next to the water bottles."
+      },
+      {
+        "key": "D",
+        "text": "A presenter is pointing at a screen at the front of the room."
+      }
+    ],
+    "correctOption": "B",
+    "explanationFr": "La salle de réunion est vide. Six fauteuils sont déjà disposés autour de la longue table. Le passif d'état « have been positioned » décrit un résultat visible, sans action en cours. C'est donc la seule description exacte.",
+    "distractorExplanations": {
+      "A": "Piège classique « are being + participe passé ». Cette forme indique que quelqu'un est en train de disposer les chaises, or il n'y a personne sur la photo. Les chaises sont déjà en place.",
+      "C": "Détail faux : les ordinateurs portables sont fermés, pas ouverts. Les mots « laptops » et « water bottles » sont repris de la scène pour piéger l'oreille, mais l'état « open » est inexact.",
+      "B": "Correct : les chaises ont été placées autour de la table. C'est un état final, visible sur la photo.",
+      "D": "Faux : il n'y a personne, donc aucun présentateur. Les mots « screen » et « front of the room » évoquent une salle de réunion, mais l'action décrite est impossible."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "male",
+        "accent": "UK",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "female",
+        "accent": "US",
+        "text": "A. Some chairs are being arranged around a table.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "female",
+        "accent": "US",
+        "text": "B. Some chairs have been positioned around a table.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "female",
+        "accent": "US",
+        "text": "C. Some laptops have been left open next to the water bottles.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "female",
+        "accent": "US",
+        "text": "D. A presenter is pointing at a screen at the front of the room.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-014",
+    "reservedMockSlot": 2,
+    "difficulty": 900,
+    "category": "photo_state",
+    "trapType": "passive_state_trap",
+    "accent": "UK",
+    "imageUrl": "/images/part1/p1-014.svg",
+    "imageAltFr": "Une bibliothèque en bois remplie de classeurs et de livres alignés contre un mur de bureau, avec une plante en pot sur l'étagère du haut.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Some books are being arranged on shelves."
+      },
+      {
+        "key": "B",
+        "text": "A bookcase has been moved into a hallway."
+      },
+      {
+        "key": "C",
+        "text": "A plant is sitting on top of a bookcase."
+      },
+      {
+        "key": "D",
+        "text": "Some books have been stacked on a desk."
+      }
+    ],
+    "correctOption": "C",
+    "explanationFr": "Une petite plante en pot est posée sur le dessus de la bibliothèque. La phrase C décrit simplement cette position, ce qui est typique d'une bonne réponse sur une photo sans personnage.",
+    "distractorExplanations": {
+      "A": "Piège « are being + participe passé » : personne n'est en train de ranger les livres. Ils sont déjà alignés sur les étagères.",
+      "C": "Correct : la plante se trouve sur le dessus de la bibliothèque. C'est une description de position conforme à la photo.",
+      "B": "Mauvais lieu : la bibliothèque est contre un mur de bureau, pas dans un couloir. Rien n'indique non plus qu'elle a été déplacée.",
+      "D": "Mauvais lieu : les livres sont rangés sur les étagères. Il n'y a ni pile de livres ni bureau sur la photo."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "female",
+        "accent": "US",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "A. Some books are being arranged on shelves.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "B. A bookcase has been moved into a hallway.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "C. A plant is sitting on top of a bookcase.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "D. Some books have been stacked on a desk.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-015",
+    "reservedMockSlot": 3,
+    "difficulty": 900,
+    "category": "photo_state",
+    "trapType": "homophone",
+    "accent": "CA",
+    "imageUrl": "/images/part1/p1-015.svg",
+    "imageAltFr": "Plusieurs vélos garés en rangée dans un râtelier métallique sur un trottoir devant un immeuble en briques.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Some bicycles are being parked in a rack."
+      },
+      {
+        "key": "B",
+        "text": "Some bicycles have been left in a rack in front of a building."
+      },
+      {
+        "key": "C",
+        "text": "Some bicycles are being ridden along a sidewalk in front of a building."
+      },
+      {
+        "key": "D",
+        "text": "Some bicycles are lined up on a track behind a brick building."
+      }
+    ],
+    "correctOption": "B",
+    "explanationFr": "Quatre vélos sont garés dans un support métallique (« rack ») sur le trottoir, juste devant un bâtiment en briques rouges. Le passé composé passif « have been left » décrit l'état final de la scène.",
+    "distractorExplanations": {
+      "A": "Piège « are being parked » : cette forme décrit quelqu'un en train de garer les vélos, alors qu'il n'y a personne. Les vélos sont déjà garés.",
+      "D": "Piège sonore : « track » (piste) ressemble à « rack » (support à vélos). Les vélos ne sont pas sur une piste, et ils sont devant l'immeuble en briques, pas derrière.",
+      "C": "Faux : sans personne, aucun vélo ne peut être en train de rouler. Les mots « sidewalk » et « in front of a building » sont repris de la scène pour piéger l'oreille.",
+      "B": "Correct : les vélos ont été laissés dans le support, devant le bâtiment. C'est un état visible."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "male",
+        "accent": "AU",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "female",
+        "accent": "CA",
+        "text": "A. Some bicycles are being parked in a rack.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "female",
+        "accent": "CA",
+        "text": "B. Some bicycles have been left in a rack in front of a building.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "female",
+        "accent": "CA",
+        "text": "C. Some bicycles are being ridden along a sidewalk in front of a building.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "female",
+        "accent": "CA",
+        "text": "D. Some bicycles are lined up on a track behind a brick building.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-016",
+    "reservedMockSlot": 1,
+    "difficulty": 950,
+    "category": "photo_state",
+    "trapType": "word_repetition",
+    "accent": "AU",
+    "imageUrl": "/images/part1/p1-016.svg",
+    "imageAltFr": "Une terrasse de café vide avec des tables rondes et des chaises disposées sous des parasols ouverts.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Some umbrellas have been opened above the tables."
+      },
+      {
+        "key": "B",
+        "text": "Some umbrellas are being folded up."
+      },
+      {
+        "key": "C",
+        "text": "Some chairs have been stacked on top of the tables."
+      },
+      {
+        "key": "D",
+        "text": "Some tables are being set for a meal."
+      }
+    ],
+    "correctOption": "A",
+    "explanationFr": "Sur la terrasse vide, de grands parasols rayés sont ouverts au-dessus des trois tables rondes. Le passif d'état « have been opened » décrit fidèlement ce qu'on voit.",
+    "distractorExplanations": {
+      "A": "Correct : les parasols sont ouverts au-dessus des tables. C'est un état, pas une action.",
+      "B": "Piège « are being + participe passé » : personne n'est en train de replier les parasols. Ils sont d'ailleurs grands ouverts.",
+      "C": "Piège de répétition (« chairs », « tables ») : les chaises sont placées autour des tables, pas empilées dessus.",
+      "D": "Piège « are being set » : personne ne dresse les tables. Il n'y a aucune personne sur la photo et rien n'indique la préparation d'un repas."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "female",
+        "accent": "US",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "male",
+        "accent": "AU",
+        "text": "A. Some umbrellas have been opened above the tables.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "male",
+        "accent": "AU",
+        "text": "B. Some umbrellas are being folded up.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "male",
+        "accent": "AU",
+        "text": "C. Some chairs have been stacked on top of the tables.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "male",
+        "accent": "AU",
+        "text": "D. Some tables are being set for a meal.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-017",
+    "reservedMockSlot": 2,
+    "difficulty": 950,
+    "category": "photo_state",
+    "trapType": "passive_state_trap",
+    "accent": "US",
+    "imageUrl": "/images/part1/p1-017.svg",
+    "imageAltFr": "Des cartons d'expédition empilés sur des palettes en bois dans un entrepôt vide et bien éclairé.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Some boxes are being loaded onto pallets."
+      },
+      {
+        "key": "B",
+        "text": "The shelves are filled with boxes."
+      },
+      {
+        "key": "C",
+        "text": "Some boxes have been stacked on pallets."
+      },
+      {
+        "key": "D",
+        "text": "Some pallets are being lifted off the floor."
+      }
+    ],
+    "correctOption": "C",
+    "explanationFr": "Dans l'entrepôt, les cartons d'expédition sont empilés proprement sur deux palettes en bois posées au sol. « Have been stacked » exprime ce résultat, sans action en cours.",
+    "distractorExplanations": {
+      "A": "Piège « are being loaded » : cette forme suppose qu'un manutentionnaire charge les cartons en ce moment, or il n'y a personne.",
+      "C": "Correct : les cartons ont été empilés sur les palettes. C'est un état final visible.",
+      "B": "Détail faux : les étagères métalliques à l'arrière sont vides. Les cartons sont sur les palettes, pas sur les étagères.",
+      "D": "Piège « are being lifted » : personne ne soulève les palettes. Elles reposent sur le sol en béton."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "male",
+        "accent": "CA",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "female",
+        "accent": "US",
+        "text": "A. Some boxes are being loaded onto pallets.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "female",
+        "accent": "US",
+        "text": "B. The shelves are filled with boxes.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "female",
+        "accent": "US",
+        "text": "C. Some boxes have been stacked on pallets.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "female",
+        "accent": "US",
+        "text": "D. Some pallets are being lifted off the floor.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-018",
+    "reservedMockSlot": 3,
+    "difficulty": 950,
+    "category": "photo_state",
+    "trapType": "homophone",
+    "accent": "UK",
+    "imageUrl": "/images/part1/p1-018.svg",
+    "imageAltFr": "Un quai de gare vide avec une rangée de bancs métalliques sous une verrière et un panneau d'affichage suspendu.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "A train has pulled up to the platform under the glass roof."
+      },
+      {
+        "key": "B",
+        "text": "A sign is being hung above the platform."
+      },
+      {
+        "key": "C",
+        "text": "A row of benches has been placed along the platform."
+      },
+      {
+        "key": "D",
+        "text": "Some branches are lying across the tracks next to the benches."
+      }
+    ],
+    "correctOption": "C",
+    "explanationFr": "Le quai est vide, sans train ni voyageur. Une rangée de bancs métalliques est installée le long du quai, sous une verrière. C'est un état, exprimé par « has been placed ».",
+    "distractorExplanations": {
+      "A": "Faux : aucun train n'est à quai sur la photo. La mention de la verrière (« glass roof ») est reprise de la scène pour rendre la phrase crédible, mais le quai est vide.",
+      "B": "Piège « is being hung » : le panneau d'affichage est déjà suspendu au-dessus du quai. Personne n'est en train de l'installer.",
+      "C": "Correct : une rangée de bancs a été placée le long du quai. C'est la description d'un état.",
+      "D": "Piège sonore : « branches » ressemble à « benches ». Il n'y a aucune branche sur les voies, même si les bancs sont bien présents."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "female",
+        "accent": "AU",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "A. A train has pulled up to the platform under the glass roof.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "B. A sign is being hung above the platform.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "C. A row of benches has been placed along the platform.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "D. Some branches are lying across the tracks next to the benches.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t01",
+    "reservedMockSlot": null,
+    "difficulty": 600,
+    "category": "photo_action",
+    "trapType": "wrong_posture_action",
+    "accent": "US",
+    "imageUrl": "/images/part1/p1-t01.svg",
+    "imageAltFr": "Un homme debout à un bureau parle dans un combiné téléphonique tout en prenant des notes.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "He's sitting down at a desk to take some notes."
+      },
+      {
+        "key": "B",
+        "text": "He's hanging up a telephone."
+      },
+      {
+        "key": "C",
+        "text": "He's holding a phone to his ear."
+      },
+      {
+        "key": "D",
+        "text": "He's putting on a gray suit jacket at his desk."
+      }
+    ],
+    "correctOption": "C",
+    "explanationFr": "L'homme tient le combiné noir contre son oreille avec la main gauche. « He's holding a phone to his ear » décrit exactement ce qu'on voit sur la photo.",
+    "distractorExplanations": {
+      "A": "Piège de posture : il prend bien des notes, mais il est debout à son bureau, pas assis. Le détail exact (« notes ») sert à masquer l'erreur de posture.",
+      "B": "Piège d'action : « hang up » veut dire raccrocher. Or il garde le combiné contre son oreille et ne le repose pas.",
+      "C": "Bonne réponse : le combiné est bien tenu contre son oreille.",
+      "D": "Piège de vocabulaire lié à la photo (suit, gray) : il porte déjà son costume gris, il n'est pas en train d'enfiler une veste."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "female",
+        "accent": "UK",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "male",
+        "accent": "US",
+        "text": "A. He's sitting down at a desk to take some notes.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "male",
+        "accent": "US",
+        "text": "B. He's hanging up a telephone.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "male",
+        "accent": "US",
+        "text": "C. He's holding a phone to his ear.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "male",
+        "accent": "US",
+        "text": "D. He's putting on a gray suit jacket at his desk.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t02",
+    "reservedMockSlot": null,
+    "difficulty": 750,
+    "category": "photo_action",
+    "trapType": "related_action",
+    "accent": "UK",
+    "imageUrl": "/images/part1/p1-t02.svg",
+    "imageAltFr": "Une femme arrose une plante en pot avec un arrosoir sur un balcon ensoleillé.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "She's filling a watering can with water."
+      },
+      {
+        "key": "B",
+        "text": "She's repotting a plant in a garden."
+      },
+      {
+        "key": "C",
+        "text": "She's lifting a pot off the floor."
+      },
+      {
+        "key": "D",
+        "text": "She's pouring water into a plant pot."
+      }
+    ],
+    "correctOption": "D",
+    "explanationFr": "La femme penche l'arrosoir vert vers l'avant pour verser de l'eau dans le pot en terre cuite posé au sol du balcon. « Pouring water into a plant pot » correspond exactement à cette action.",
+    "distractorExplanations": {
+      "A": "Piège d'action proche : elle se sert de l'arrosoir pour verser de l'eau, elle ne le remplit pas.",
+      "B": "Double erreur : elle ne rempote pas la plante, et la scène se passe sur un balcon, pas dans un jardin.",
+      "C": "Piège sur l'objet : le pot reste posé au sol. Elle ne soulève que l'arrosoir.",
+      "D": "Bonne réponse : elle verse de l'eau dans le pot de fleurs."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "male",
+        "accent": "AU",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "female",
+        "accent": "UK",
+        "text": "A. She's filling a watering can with water.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "female",
+        "accent": "UK",
+        "text": "B. She's repotting a plant in a garden.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "female",
+        "accent": "UK",
+        "text": "C. She's lifting a pot off the floor.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "female",
+        "accent": "UK",
+        "text": "D. She's pouring water into a plant pot.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t03",
+    "reservedMockSlot": null,
+    "difficulty": 750,
+    "category": "photo_action",
+    "trapType": "wrong_action_plural_subject",
+    "accent": "AU",
+    "imageUrl": "/images/part1/p1-t03.svg",
+    "imageAltFr": "Deux employés portent ensemble une grande caisse en bois dans un couloir.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "They're unloading boxes from a truck."
+      },
+      {
+        "key": "B",
+        "text": "They're carrying a wooden crate between them."
+      },
+      {
+        "key": "C",
+        "text": "They're opening a large container."
+      },
+      {
+        "key": "D",
+        "text": "One of the workers is pushing a cart down the hall."
+      }
+    ],
+    "correctOption": "B",
+    "explanationFr": "L'homme et la femme marchent dans le couloir en portant à deux mains une grande caisse en bois entre eux. « Carrying a wooden crate between them » décrit précisément la scène.",
+    "distractorExplanations": {
+      "A": "Piège de contexte : il n'y a pas de camion. Ils portent une seule caisse dans un couloir.",
+      "B": "Bonne réponse : les deux employés portent la caisse ensemble.",
+      "C": "Piège sur l'objet : la caisse est bien là, mais personne ne l'ouvre.",
+      "D": "Piège de sujet et d'objet : il n'y a pas de chariot, et les deux employés portent la caisse à la main."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "female",
+        "accent": "CA",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "male",
+        "accent": "AU",
+        "text": "A. They're unloading boxes from a truck.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "male",
+        "accent": "AU",
+        "text": "B. They're carrying a wooden crate between them.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "male",
+        "accent": "AU",
+        "text": "C. They're opening a large container.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "male",
+        "accent": "AU",
+        "text": "D. One of the workers is pushing a cart down the hall.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t04",
+    "reservedMockSlot": null,
+    "difficulty": 900,
+    "category": "photo_state",
+    "trapType": "passive_state_trap",
+    "accent": "CA",
+    "imageUrl": "/images/part1/p1-t04.svg",
+    "imageAltFr": "Salle de classe vide avec trois rangées de bureaux alignés face à un tableau noir.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Desks have been arranged in rows facing a chalkboard."
+      },
+      {
+        "key": "B",
+        "text": "Some desks are being arranged in rows."
+      },
+      {
+        "key": "C",
+        "text": "A chalkboard is being wiped clean at the front of the room."
+      },
+      {
+        "key": "D",
+        "text": "Some chairs have been stacked on top of the desks in each row."
+      }
+    ],
+    "correctOption": "A",
+    "explanationFr": "La salle est vide et les pupitres sont déjà alignés face au tableau vert. Le passif d'état (« have been arranged ») décrit un résultat visible sans qu'il y ait d'action en cours.",
+    "distractorExplanations": {
+      "A": "Bonne réponse : le present perfect passif décrit l'état final des pupitres alignés face au tableau.",
+      "B": "Piège classique « are being + PP » : cette forme suppose que quelqu'un est en train de déplacer les pupitres. Or la salle est vide.",
+      "C": "Piège « is being + PP » : le tableau est bien à l'avant de la salle, mais personne ne l'efface, puisqu'il n'y a personne dans la pièce.",
+      "D": "Piège d'état erroné : les pupitres sont bien alignés en rangées, mais aucune chaise n'est empilée dessus."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "male",
+        "accent": "US",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "female",
+        "accent": "CA",
+        "text": "A. Desks have been arranged in rows facing a chalkboard.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "female",
+        "accent": "CA",
+        "text": "B. Some desks are being arranged in rows.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "female",
+        "accent": "CA",
+        "text": "C. A chalkboard is being wiped clean at the front of the room.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "female",
+        "accent": "CA",
+        "text": "D. Some chairs have been stacked on top of the desks in each row.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t05",
+    "reservedMockSlot": null,
+    "difficulty": 900,
+    "category": "photo_state",
+    "trapType": "passive_state_trap",
+    "accent": "US",
+    "imageUrl": "/images/part1/p1-t05.svg",
+    "imageAltFr": "Étalage de fruits frais disposés dans des cagettes en bois dans une épicerie vide.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Some fruit is being placed into crates."
+      },
+      {
+        "key": "B",
+        "text": "Some shoppers are selecting oranges."
+      },
+      {
+        "key": "C",
+        "text": "Some fruit has been arranged in wooden crates."
+      },
+      {
+        "key": "D",
+        "text": "Some crates have been stacked on the floor."
+      }
+    ],
+    "correctOption": "C",
+    "explanationFr": "Les pommes, les poires et les oranges sont déjà disposées avec soin dans des caisses en bois sur un présentoir à étages. « Has been arranged » décrit cet état sans qu'aucune personne soit présente.",
+    "distractorExplanations": {
+      "A": "Piège « is being + PP » : cette forme suppose qu'un employé est en train de remplir les caisses. Or le magasin est vide.",
+      "B": "Piège de personne absente : il n'y a aucun client sur la photo.",
+      "C": "Bonne réponse : le passif d'état décrit les fruits déjà mis en place dans les caisses.",
+      "D": "Piège de position : les caisses sont disposées sur un présentoir à étages, pas empilées au sol."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "female",
+        "accent": "AU",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "male",
+        "accent": "US",
+        "text": "A. Some fruit is being placed into crates.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "male",
+        "accent": "US",
+        "text": "B. Some shoppers are selecting oranges.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "male",
+        "accent": "US",
+        "text": "C. Some fruit has been arranged in wooden crates.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "male",
+        "accent": "US",
+        "text": "D. Some crates have been stacked on the floor.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t06",
+    "reservedMockSlot": null,
+    "difficulty": 950,
+    "category": "photo_state",
+    "trapType": "passive_state_trap",
+    "accent": "UK",
+    "imageUrl": "/images/part1/p1-t06.svg",
+    "imageAltFr": "Des tableaux encadrés sont accrochés en ligne sur le mur blanc d'une galerie d'art vide, avec un banc en bois au centre.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Some framed pictures have been hung in a row."
+      },
+      {
+        "key": "B",
+        "text": "The floor is being polished."
+      },
+      {
+        "key": "C",
+        "text": "Visitors are seated on a bench viewing artwork."
+      },
+      {
+        "key": "D",
+        "text": "Some paintings are being hung on the wall."
+      }
+    ],
+    "correctOption": "A",
+    "explanationFr": "Trois tableaux encadrés sont déjà accrochés à intervalles réguliers sur le mur blanc. « Have been hung in a row » décrit cet état final dans une salle sans personne.",
+    "distractorExplanations": {
+      "D": "Piège « are being + PP » : cette forme suppose qu'on est en train d'accrocher les tableaux. Or ils sont déjà en place et personne n'est là.",
+      "B": "Piège avancé : le sol est brillant (« polished » employé comme adjectif d'état), mais « is being polished » suppose que quelqu'un est en train de le cirer.",
+      "C": "Piège de personne absente : le banc est vide et il n'y a aucun visiteur.",
+      "A": "Bonne réponse : le passif d'état décrit les tableaux déjà accrochés en rang."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "male",
+        "accent": "CA",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "female",
+        "accent": "UK",
+        "text": "A. Some framed pictures have been hung in a row.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "female",
+        "accent": "UK",
+        "text": "B. The floor is being polished.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "female",
+        "accent": "UK",
+        "text": "C. Visitors are seated on a bench viewing artwork.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "female",
+        "accent": "UK",
+        "text": "D. Some paintings are being hung on the wall.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t07",
+    "reservedMockSlot": null,
+    "difficulty": 600,
+    "category": "photo_action",
+    "trapType": "object_confusion",
+    "accent": "US",
+    "imageUrl": "/images/part1/p1-t07.svg",
+    "imageAltFr": "Une femme assise dans une salle d'attente consulte sa tablette numérique.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "She's reading a magazine."
+      },
+      {
+        "key": "B",
+        "text": "She's holding a tablet with both hands."
+      },
+      {
+        "key": "C",
+        "text": "She's rising from an armchair."
+      },
+      {
+        "key": "D",
+        "text": "She's setting a device on a side table."
+      }
+    ],
+    "correctOption": "B",
+    "explanationFr": "La femme tient une tablette noire à deux mains et regarde l'écran. La phrase B décrit exactement cette action.",
+    "distractorExplanations": {
+      "A": "Piège d'objet : il y a bien un magazine, mais il est posé sur la petite table. Elle lit sa tablette, pas le magazine.",
+      "B": "Correct : elle tient la tablette à deux mains.",
+      "C": "Faux : elle est assise dans le fauteuil, elle ne se lève pas.",
+      "D": "Faux : la tablette reste dans ses mains, elle ne la pose pas sur la table."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "male",
+        "accent": "UK",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "female",
+        "accent": "US",
+        "text": "A. She's reading a magazine.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "female",
+        "accent": "US",
+        "text": "B. She's holding a tablet with both hands.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "female",
+        "accent": "US",
+        "text": "C. She's rising from an armchair.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "female",
+        "accent": "US",
+        "text": "D. She's setting a device on a side table.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t08",
+    "reservedMockSlot": null,
+    "difficulty": 600,
+    "category": "photo_action",
+    "trapType": "action_mismatch",
+    "accent": "UK",
+    "imageUrl": "/images/part1/p1-t08.svg",
+    "imageAltFr": "Un homme debout devant une étagère de bibliothèque saisit un livre.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "He's reaching for a book on a shelf."
+      },
+      {
+        "key": "B",
+        "text": "He's climbing a ladder."
+      },
+      {
+        "key": "C",
+        "text": "A bookshelf is being assembled."
+      },
+      {
+        "key": "D",
+        "text": "He's stacking books on a cart."
+      }
+    ],
+    "correctOption": "A",
+    "explanationFr": "L'homme se tient debout devant une étagère et tend la main droite vers le haut pour prendre un livre bleu. La phrase A est donc correcte.",
+    "distractorExplanations": {
+      "D": "Faux : la scène ne montre ni chariot ni livres empilés.",
+      "B": "Faux : il est debout au sol et tend le bras. Il n'y a pas d'échelle.",
+      "C": "Faux : l'étagère est déjà montée. Personne ne l'assemble, et « is being assembled » décrit une action qui n'a pas lieu.",
+      "A": "Correct : « reach for » veut dire tendre le bras pour attraper quelque chose."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "female",
+        "accent": "CA",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "A. He's reaching for a book on a shelf.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "B. He's climbing a ladder.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "C. A bookshelf is being assembled.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "D. He's stacking books on a cart.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t09",
+    "reservedMockSlot": null,
+    "difficulty": 600,
+    "category": "photo_action",
+    "trapType": "wearing_vs_putting_on",
+    "accent": "AU",
+    "imageUrl": "/images/part1/p1-t09.svg",
+    "imageAltFr": "Une technicienne en blouse blanche observe des éprouvettes dans un laboratoire.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "A scientist is examining a test tube."
+      },
+      {
+        "key": "B",
+        "text": "A scientist is pouring liquid into a beaker."
+      },
+      {
+        "key": "C",
+        "text": "A scientist is putting on a lab coat."
+      },
+      {
+        "key": "D",
+        "text": "Some test tubes are being washed in a sink."
+      }
+    ],
+    "correctOption": "A",
+    "explanationFr": "La scientifique tient un tube à essai à hauteur des yeux pour l'inspecter. « Examining » décrit cette action.",
+    "distractorExplanations": {
+      "A": "Correct : elle examine le tube rempli de liquide bleu.",
+      "B": "Faux : elle ne verse rien, et il n'y a pas de bécher dans la scène.",
+      "C": "Piège classique : elle porte déjà la blouse (« is wearing »). « Putting on » décrirait le geste de l'enfiler.",
+      "D": "Faux : les autres tubes sont rangés dans un portoir sur le comptoir. Personne ne les lave et il n'y a pas d'évier."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "male",
+        "accent": "US",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "A. A scientist is examining a test tube.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "B. A scientist is pouring liquid into a beaker.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "C. A scientist is putting on a lab coat.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "D. Some test tubes are being washed in a sink.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t10",
+    "reservedMockSlot": null,
+    "difficulty": 600,
+    "category": "photo_action",
+    "trapType": "action_mismatch",
+    "accent": "CA",
+    "imageUrl": "/images/part1/p1-t10.svg",
+    "imageAltFr": "Un mécanicien examine le moteur sous le capot ouvert d'une voiture.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "A mechanic is closing the hood of a car."
+      },
+      {
+        "key": "B",
+        "text": "A mechanic is lying underneath a vehicle."
+      },
+      {
+        "key": "C",
+        "text": "A mechanic is leaning over a car."
+      },
+      {
+        "key": "D",
+        "text": "A car is being washed in a garage."
+      }
+    ],
+    "correctOption": "C",
+    "explanationFr": "Le mécanicien en combinaison bleue est penché au-dessus du capot ouvert d'une voiture rouge, une clé à la main. La phrase C décrit exactement sa posture.",
+    "distractorExplanations": {
+      "A": "Piège : le capot est ouvert, mais le mécanicien ne le ferme pas. Il travaille dessous.",
+      "B": "Faux : il est debout et penché, pas allongé sous le véhicule.",
+      "C": "Correct : « lean over » veut dire se pencher au-dessus de quelque chose.",
+      "D": "Faux : la voiture est en réparation, personne ne la lave."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "female",
+        "accent": "UK",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "male",
+        "accent": "CA",
+        "text": "A. A mechanic is closing the hood of a car.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "male",
+        "accent": "CA",
+        "text": "B. A mechanic is lying underneath a vehicle.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "male",
+        "accent": "CA",
+        "text": "C. A mechanic is leaning over a car.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "male",
+        "accent": "CA",
+        "text": "D. A car is being washed in a garage.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t11",
+    "reservedMockSlot": null,
+    "difficulty": 750,
+    "category": "photo_action",
+    "trapType": "riding_vs_walking",
+    "accent": "US",
+    "imageUrl": "/images/part1/p1-t11.svg",
+    "imageAltFr": "Une cycliste en casque pousse son vélo à la main sur un passage piéton.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "A woman is riding a bicycle across the street."
+      },
+      {
+        "key": "B",
+        "text": "A woman is walking her bicycle across a crosswalk."
+      },
+      {
+        "key": "C",
+        "text": "A woman is removing her helmet."
+      },
+      {
+        "key": "D",
+        "text": "A bicycle is being repaired at the curb."
+      }
+    ],
+    "correctOption": "B",
+    "explanationFr": "La femme traverse le passage piéton à pied en poussant son vélo par le guidon. « Walk a bicycle » veut dire marcher à côté de son vélo en le poussant.",
+    "distractorExplanations": {
+      "A": "Piège principal : le vélo est bien là, mais elle ne roule pas dessus (« riding »). Elle marche à côté.",
+      "B": "Correct : elle pousse son vélo en traversant le passage piéton.",
+      "C": "Faux : elle porte son casque (« is wearing »), elle ne l'enlève pas.",
+      "D": "Faux : personne ne répare le vélo. Il est poussé sur la chaussée."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "male",
+        "accent": "AU",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "female",
+        "accent": "US",
+        "text": "A. A woman is riding a bicycle across the street.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "female",
+        "accent": "US",
+        "text": "B. A woman is walking her bicycle across a crosswalk.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "female",
+        "accent": "US",
+        "text": "C. A woman is removing her helmet.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "female",
+        "accent": "US",
+        "text": "D. A bicycle is being repaired at the curb.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t12",
+    "reservedMockSlot": null,
+    "difficulty": 750,
+    "category": "photo_action",
+    "trapType": "passive_progressive_correct",
+    "accent": "UK",
+    "imageUrl": "/images/part1/p1-t12.svg",
+    "imageAltFr": "Un jardinier taille une haie verte avec un taille-haie devant un bâtiment.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "A gardener is mowing a lawn."
+      },
+      {
+        "key": "B",
+        "text": "A gardener is pulling on a pair of gloves."
+      },
+      {
+        "key": "C",
+        "text": "Some hedge clippers have been left on the ground."
+      },
+      {
+        "key": "D",
+        "text": "A hedge is being trimmed."
+      }
+    ],
+    "correctOption": "D",
+    "explanationFr": "Quelqu'un taille le haut de la haie avec un taille-haie au moment de la photo. Comme l'action est en cours, le passif progressif « is being trimmed » est correct.",
+    "distractorExplanations": {
+      "A": "Faux : il taille une haie, il ne tond pas une pelouse. La scène ne montre pas de tondeuse.",
+      "B": "Piège : il porte déjà des gants (« is wearing »). « Pulling on » décrirait le geste de les enfiler.",
+      "C": "Piège d'état : « have been left on the ground » suppose un outil posé par terre, alors que le jardinier tient le taille-haie à deux mains.",
+      "D": "Correct : l'action de tailler est en cours, et une personne la réalise sur la photo."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "female",
+        "accent": "US",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "A. A gardener is mowing a lawn.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "B. A gardener is pulling on a pair of gloves.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "C. Some hedge clippers have been left on the ground.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "D. A hedge is being trimmed.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t13",
+    "reservedMockSlot": null,
+    "difficulty": 750,
+    "category": "photo_action",
+    "trapType": "passive_progressive_trap",
+    "accent": "CA",
+    "imageUrl": "/images/part1/p1-t13.svg",
+    "imageAltFr": "Un livreur scanne un colis posé devant une porte d'entrée.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "A worker is knocking on a door."
+      },
+      {
+        "key": "B",
+        "text": "A worker is scanning a parcel on a doorstep."
+      },
+      {
+        "key": "C",
+        "text": "A box is being carried into a house."
+      },
+      {
+        "key": "D",
+        "text": "A worker is taking off a cap."
+      }
+    ],
+    "correctOption": "B",
+    "explanationFr": "Le livreur, agenouillé, pointe un lecteur de codes-barres vers un colis posé sur le seuil. B décrit exactement cette action : scan (scanning) d'un colis (parcel) sur le pas de la porte (doorstep).",
+    "distractorExplanations": {
+      "A": "Faux : le livreur tient un scanner et ne frappe pas à la porte. Le mot « door » est un piège lexical.",
+      "B": "Correct : il scanne le colis posé sur le seuil.",
+      "C": "Piège du passif progressif : personne ne porte le carton. Il est posé, immobile, sur le seuil.",
+      "D": "Piège « porter / enlever » : le livreur porte (is wearing) une casquette, il ne l'enlève pas (taking off)."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "male",
+        "accent": "AU",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "female",
+        "accent": "CA",
+        "text": "A. A worker is knocking on a door.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "female",
+        "accent": "CA",
+        "text": "B. A worker is scanning a parcel on a doorstep.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "female",
+        "accent": "CA",
+        "text": "C. A box is being carried into a house.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "female",
+        "accent": "CA",
+        "text": "D. A worker is taking off a cap.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t14",
+    "reservedMockSlot": null,
+    "difficulty": 750,
+    "category": "photo_action",
+    "trapType": "person_object_mismatch",
+    "accent": "AU",
+    "imageUrl": "/images/part1/p1-t14.svg",
+    "imageAltFr": "Deux musiciens accordent un violon et un violoncelle assis sur une scène.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "The woman is playing the cello."
+      },
+      {
+        "key": "B",
+        "text": "Some musicians are standing on a stage."
+      },
+      {
+        "key": "C",
+        "text": "A music stand is being folded up."
+      },
+      {
+        "key": "D",
+        "text": "The man is playing an instrument next to a music stand."
+      }
+    ],
+    "correctOption": "D",
+    "explanationFr": "L'homme, à droite, joue du violoncelle à côté d'un pupitre noir. D est la bonne réponse : « an instrument » est un terme générique correct pour le violoncelle.",
+    "distractorExplanations": {
+      "A": "Piège d'attribution : c'est l'homme qui joue du violoncelle. La femme tient un violon et un archet.",
+      "B": "Faux : les musiciens sont assis (seated) sur des chaises, pas debout (standing).",
+      "C": "Piège du passif progressif : personne ne replie le pupitre. Il est simplement posé à côté du violoncelliste.",
+      "D": "Correct : l'homme joue d'un instrument (le violoncelle) à côté du pupitre."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "female",
+        "accent": "UK",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "male",
+        "accent": "AU",
+        "text": "A. The woman is playing the cello.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "male",
+        "accent": "AU",
+        "text": "B. Some musicians are standing on a stage.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "male",
+        "accent": "AU",
+        "text": "C. A music stand is being folded up.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "male",
+        "accent": "AU",
+        "text": "D. The man is playing an instrument next to a music stand.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t15",
+    "reservedMockSlot": null,
+    "difficulty": 750,
+    "category": "photo_action",
+    "trapType": "action_vs_state",
+    "accent": "US",
+    "imageUrl": "/images/part1/p1-t15.svg",
+    "imageAltFr": "Deux voyageurs attendent devant un panneau d'affichage des départs à l'aéroport avec leurs bagages.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "They're looking up at a display board."
+      },
+      {
+        "key": "B",
+        "text": "They're pulling their suitcases through a terminal."
+      },
+      {
+        "key": "C",
+        "text": "Some luggage is being loaded onto a cart."
+      },
+      {
+        "key": "D",
+        "text": "A woman is checking in at a counter."
+      }
+    ],
+    "correctOption": "A",
+    "explanationFr": "Les deux voyageurs, côte à côte, lèvent les yeux vers un grand panneau des départs. A décrit précisément ce regard vers le haut (looking up at) et le panneau d'affichage (display board).",
+    "distractorExplanations": {
+      "A": "Correct : ils regardent le panneau d'affichage au-dessus d'eux.",
+      "B": "Piège action/état : les valises sont posées sur le sol à côté d'eux. Personne ne les tire.",
+      "C": "Piège du passif progressif : aucun chariot n'est visible et personne ne charge les bagages.",
+      "D": "Faux : il n'y a pas de comptoir d'enregistrement. La femme se tient debout et regarde le panneau."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "male",
+        "accent": "CA",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "female",
+        "accent": "US",
+        "text": "A. They're looking up at a display board.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "female",
+        "accent": "US",
+        "text": "B. They're pulling their suitcases through a terminal.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "female",
+        "accent": "US",
+        "text": "C. Some luggage is being loaded onto a cart.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "female",
+        "accent": "US",
+        "text": "D. A woman is checking in at a counter.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t16",
+    "reservedMockSlot": null,
+    "difficulty": 750,
+    "category": "photo_action",
+    "trapType": "wearing_vs_putting_on",
+    "accent": "UK",
+    "imageUrl": "/images/part1/p1-t16.svg",
+    "imageAltFr": "Un pharmacien derrière son comptoir explique la posologie d'un flacon à une cliente.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "A customer is paying at a cash register."
+      },
+      {
+        "key": "B",
+        "text": "A pharmacist is putting on a white coat."
+      },
+      {
+        "key": "C",
+        "text": "A man is holding a bottle behind a counter."
+      },
+      {
+        "key": "D",
+        "text": "Some medicine bottles are being arranged on shelves."
+      }
+    ],
+    "correctOption": "C",
+    "explanationFr": "Le pharmacien se tient derrière le comptoir, un flacon de médicament à la main, et parle à une cliente. C décrit exactement sa position (behind a counter) et ce qu'il tient (holding a bottle).",
+    "distractorExplanations": {
+      "A": "Faux : la cliente parle au pharmacien. On ne la voit pas payer et aucune caisse n'est décrite.",
+      "B": "Piège « porter / enfiler » : il porte déjà (is wearing) sa blouse blanche, il ne l'enfile pas (putting on).",
+      "C": "Correct : l'homme tient un flacon derrière le comptoir.",
+      "D": "Piège du passif progressif : personne ne range de flacons sur des étagères. Le pharmacien en tient un seul."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "female",
+        "accent": "AU",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "A. A customer is paying at a cash register.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "B. A pharmacist is putting on a white coat.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "C. A man is holding a bottle behind a counter.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "D. Some medicine bottles are being arranged on shelves.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t17",
+    "reservedMockSlot": null,
+    "difficulty": 900,
+    "category": "photo_action",
+    "trapType": "tool_substitution",
+    "accent": "US",
+    "imageUrl": "/images/part1/p1-t17.svg",
+    "imageAltFr": "Un peintre debout sur un escabeau applique de la peinture sur un mur intérieur avec un rouleau.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Paint is being applied to a wall with a roller."
+      },
+      {
+        "key": "B",
+        "text": "A man is brushing paint onto a wall."
+      },
+      {
+        "key": "C",
+        "text": "A paint bucket has been placed on top of a ladder."
+      },
+      {
+        "key": "D",
+        "text": "A ladder is being folded against a wall."
+      }
+    ],
+    "correctOption": "A",
+    "explanationFr": "Le peintre, debout sur un escabeau, passe de la peinture bleu clair au rouleau sur un mur blanc. Comme quelqu'un fait l'action, le passif progressif « is being applied » est correct ici, et l'outil précisé (a roller) correspond à l'image.",
+    "distractorExplanations": {
+      "D": "Piège du passif progressif : l'escabeau est déplié et le peintre est dessus. Personne ne le replie.",
+      "B": "Piège de l'outil : il peint au rouleau (roller), pas au pinceau (brushing). L'action générale est juste mais l'outil est faux, un piège typique du niveau 900.",
+      "C": "Piège de localisation avec un état (has been placed) : le seau métallique est posé par terre à côté de l'escabeau, pas en haut.",
+      "A": "Correct : la peinture est appliquée sur le mur au rouleau."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "female",
+        "accent": "UK",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "male",
+        "accent": "US",
+        "text": "A. Paint is being applied to a wall with a roller.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "male",
+        "accent": "US",
+        "text": "B. A man is brushing paint onto a wall.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "male",
+        "accent": "US",
+        "text": "C. A paint bucket has been placed on top of a ladder.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "male",
+        "accent": "US",
+        "text": "D. A ladder is being folded against a wall.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t18",
+    "reservedMockSlot": null,
+    "difficulty": 900,
+    "category": "photo_action",
+    "trapType": "overgeneralization_and_inferred_action",
+    "accent": "AU",
+    "imageUrl": "/images/part1/p1-t18.svg",
+    "imageAltFr": "Deux employés rangent des dossiers dans un classeur métallique ouvert dans un bureau.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "A filing cabinet is being moved across a room."
+      },
+      {
+        "key": "B",
+        "text": "A woman is putting some folders into a drawer."
+      },
+      {
+        "key": "C",
+        "text": "All of the drawers have been left open."
+      },
+      {
+        "key": "D",
+        "text": "The man is handing a stack of folders to the woman."
+      }
+    ],
+    "correctOption": "B",
+    "explanationFr": "La femme range des chemises cartonnées dans le tiroir du haut, qui est ouvert. B décrit exactement l'action de mettre (putting) des dossiers (folders) dans un tiroir (drawer).",
+    "distractorExplanations": {
+      "A": "Piège du passif progressif : le meuble est immobile. Les deux employés se tiennent simplement à côté.",
+      "B": "Correct : la femme met des dossiers dans le tiroir.",
+      "C": "Piège de généralisation abusive (All) : seul le tiroir du haut est ouvert, pas les quatre.",
+      "D": "Piège d'action supposée : l'homme tient une pile de dossiers à côté d'elle, mais il ne les lui tend pas. Au niveau 900, il faut s'en tenir à ce qui est visible."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "male",
+        "accent": "CA",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "A. A filing cabinet is being moved across a room.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "B. A woman is putting some folders into a drawer.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "C. All of the drawers have been left open.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "D. The man is handing a stack of folders to the woman.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t19",
+    "reservedMockSlot": null,
+    "difficulty": 900,
+    "category": "photo_state",
+    "trapType": "passive_state_trap",
+    "accent": "CA",
+    "imageUrl": "/images/part1/p1-t19.svg",
+    "imageAltFr": "Des chaises pliantes sont alignées face à un pupitre vide dans un auditorium.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Some chairs are being arranged in rows."
+      },
+      {
+        "key": "B",
+        "text": "A microphone has been removed from the podium."
+      },
+      {
+        "key": "C",
+        "text": "A speaker is addressing an audience from a podium."
+      },
+      {
+        "key": "D",
+        "text": "Rows of seats have been set up facing a stage."
+      }
+    ],
+    "correctOption": "D",
+    "explanationFr": "La photo montre un auditorium vide où des rangées de chaises pliantes bleues font face à une scène surélevée. « Have been set up » au passif parfait décrit l'état final de l'installation, sans personne en train d'agir. C'est la seule description exacte.",
+    "distractorExplanations": {
+      "A": "Piège du passif progressif : « are being arranged » suppose que quelqu'un dispose les chaises en ce moment. La salle est vide et les chaises sont déjà en place.",
+      "D": "Bonne réponse : le passif parfait « have been set up » décrit l'état des rangées de sièges orientées vers la scène.",
+      "C": "Faux : il n'y a ni orateur ni public. Le pupitre est vide.",
+      "B": "Faux : le micro est toujours sur le pupitre. Le mot « microphone » sert de piège sonore."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "female",
+        "accent": "US",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "male",
+        "accent": "CA",
+        "text": "A. Some chairs are being arranged in rows.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "male",
+        "accent": "CA",
+        "text": "B. A microphone has been removed from the podium.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "male",
+        "accent": "CA",
+        "text": "C. A speaker is addressing an audience from a podium.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "male",
+        "accent": "CA",
+        "text": "D. Rows of seats have been set up facing a stage.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t20",
+    "reservedMockSlot": null,
+    "difficulty": 900,
+    "category": "photo_state",
+    "trapType": "passive_state_trap",
+    "accent": "UK",
+    "imageUrl": "/images/part1/p1-t20.svg",
+    "imageAltFr": "Des voitures sont garées côte à côte sur un parking extérieur sous des lampadaires.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Some cars are being parked in marked spaces."
+      },
+      {
+        "key": "B",
+        "text": "Lines are being painted on the pavement."
+      },
+      {
+        "key": "C",
+        "text": "A driver is getting out of a vehicle."
+      },
+      {
+        "key": "D",
+        "text": "Several vehicles are parked side by side."
+      }
+    ],
+    "correctOption": "D",
+    "explanationFr": "Quatre voitures sont garées côte à côte sur un parking aux emplacements peints en blanc, sous de hauts lampadaires. « Are parked » est un passif d'état : il décrit la situation sans action en cours. C'est la bonne réponse.",
+    "distractorExplanations": {
+      "A": "Piège du passif progressif : « are being parked » implique qu'un conducteur est en train de garer les voitures. Personne n'est visible et les voitures sont immobiles.",
+      "B": "Piège du passif progressif : les lignes blanches sont déjà peintes. Personne n'est en train de les tracer.",
+      "C": "Faux : la scène ne contient aucune personne, donc aucun conducteur.",
+      "D": "Bonne réponse : « are parked side by side » décrit l'état des quatre voitures alignées."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "male",
+        "accent": "AU",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "female",
+        "accent": "UK",
+        "text": "A. Some cars are being parked in marked spaces.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "female",
+        "accent": "UK",
+        "text": "B. Lines are being painted on the pavement.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "female",
+        "accent": "UK",
+        "text": "C. A driver is getting out of a vehicle.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "female",
+        "accent": "UK",
+        "text": "D. Several vehicles are parked side by side.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t21",
+    "reservedMockSlot": null,
+    "difficulty": 900,
+    "category": "photo_state",
+    "trapType": "passive_state_trap",
+    "accent": "US",
+    "imageUrl": "/images/part1/p1-t21.svg",
+    "imageAltFr": "Des tasses et des assiettes blanches sont empilées sur un comptoir de cafétéria vide.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Dishes have been stacked on a counter."
+      },
+      {
+        "key": "B",
+        "text": "Some mugs are being washed in a sink."
+      },
+      {
+        "key": "C",
+        "text": "Coffee is being poured from an urn."
+      },
+      {
+        "key": "D",
+        "text": "Plates have been set out on dining tables."
+      }
+    ],
+    "correctOption": "A",
+    "explanationFr": "Des piles d'assiettes blanches en céramique et des tasses sont rangées sur un comptoir en inox, à côté d'une fontaine à café argentée. « Have been stacked » décrit l'état final de la vaisselle empilée. C'est la bonne réponse.",
+    "distractorExplanations": {
+      "A": "Bonne réponse : le passif parfait « have been stacked » décrit les piles d'assiettes posées sur le comptoir.",
+      "B": "Piège du passif progressif : « are being washed » suppose qu'une personne fait la vaisselle. Il n'y a ni personne ni évier dans la scène, et la vaisselle est propre et rangée.",
+      "C": "Piège du passif progressif : la fontaine à café est visible, mais personne ne verse de café. Le mot « urn » sert d'appât sonore.",
+      "D": "Faux sur le lieu : les assiettes sont sur un comptoir en inox, pas disposées sur des tables."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "female",
+        "accent": "CA",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "male",
+        "accent": "US",
+        "text": "A. Dishes have been stacked on a counter.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "male",
+        "accent": "US",
+        "text": "B. Some mugs are being washed in a sink.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "male",
+        "accent": "US",
+        "text": "C. Coffee is being poured from an urn.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "male",
+        "accent": "US",
+        "text": "D. Plates have been set out on dining tables.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t22",
+    "reservedMockSlot": null,
+    "difficulty": 900,
+    "category": "photo_state",
+    "trapType": "passive_state_trap",
+    "accent": "AU",
+    "imageUrl": "/images/part1/p1-t22.svg",
+    "imageAltFr": "Des ordinateurs de bureau sont alignés sur des tables longues dans une salle informatique vide.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Some people are typing on keyboards."
+      },
+      {
+        "key": "B",
+        "text": "Computer monitors are being installed on a desk."
+      },
+      {
+        "key": "C",
+        "text": "Some chairs have been lined up along a desk."
+      },
+      {
+        "key": "D",
+        "text": "The chairs have been stacked against a wall."
+      }
+    ],
+    "correctOption": "C",
+    "explanationFr": "Dans une salle informatique vide, des fauteuils pivotants noirs sont alignés régulièrement le long d'un long bureau, devant quatre écrans et claviers. « Have been lined up » décrit l'état de cet alignement. C'est la bonne réponse.",
+    "distractorExplanations": {
+      "A": "Faux : la salle est vide. Personne ne tape sur les claviers.",
+      "B": "Piège du passif progressif : « are being installed » implique un technicien au travail. Les écrans sont déjà en place et personne n'est présent.",
+      "C": "Bonne réponse : le passif parfait « have been lined up » décrit les chaises alignées le long du bureau.",
+      "D": "Faux : les chaises ne sont pas empilées contre un mur. Elles sont alignées devant le bureau."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "male",
+        "accent": "US",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "A. Some people are typing on keyboards.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "B. Computer monitors are being installed on a desk.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "C. Some chairs have been lined up along a desk.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "D. The chairs have been stacked against a wall.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t23",
+    "reservedMockSlot": null,
+    "difficulty": 950,
+    "category": "photo_state",
+    "trapType": "passive_state_trap",
+    "accent": "UK",
+    "imageUrl": "/images/part1/p1-t23.svg",
+    "imageAltFr": "Des bateaux à voile sont amarrés en file le long d'un ponton en bois dans un port calme.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sails are being raised on some boats."
+      },
+      {
+        "key": "B",
+        "text": "Some sailboats have been moored alongside a pier."
+      },
+      {
+        "key": "C",
+        "text": "Some boats are sailing across open water."
+      },
+      {
+        "key": "D",
+        "text": "A wooden pier is being constructed in a harbor."
+      }
+    ],
+    "correctOption": "B",
+    "explanationFr": "Dans une marina calme, trois voiliers blancs aux voiles ferlées sont amarrés côte à côte le long d'un ponton en bois. « Have been moored » au passif parfait décrit l'état d'amarrage. C'est la bonne réponse.",
+    "distractorExplanations": {
+      "A": "Piège du passif progressif : « are being raised » suppose qu'un équipage hisse les voiles. Les voiles sont ferlées et personne n'est présent.",
+      "B": "Bonne réponse : « have been moored alongside a pier » décrit les voiliers amarrés au ponton. « Moored » est un synonyme soutenu de « tied up », typique du niveau 950.",
+      "C": "Faux : les bateaux sont à quai, immobiles, et ne naviguent pas en pleine mer.",
+      "D": "Piège du passif progressif : le ponton existe déjà. Aucune construction n'est en cours et aucun ouvrier n'est visible."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "female",
+        "accent": "CA",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "A. Sails are being raised on some boats.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "B. Some sailboats have been moored alongside a pier.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "C. Some boats are sailing across open water.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "D. A wooden pier is being constructed in a harbor.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t24",
+    "reservedMockSlot": null,
+    "difficulty": 950,
+    "category": "photo_state",
+    "trapType": "passive_state_trap",
+    "accent": "CA",
+    "imageUrl": "/images/part1/p1-t24.svg",
+    "imageAltFr": "Des outils métalliques sont accrochés proprement sur un panneau perforé au-dessus d'un établi vide.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "A workbench is cluttered with equipment."
+      },
+      {
+        "key": "B",
+        "text": "Some tools are being hung on a pegboard."
+      },
+      {
+        "key": "C",
+        "text": "Some wrenches have been placed in a toolbox."
+      },
+      {
+        "key": "D",
+        "text": "Some hand tools have been hung on a wall."
+      }
+    ],
+    "correctOption": "D",
+    "explanationFr": "Dans un atelier rangé, des outils à main en métal (marteaux, clés et tournevis) sont suspendus en rang sur un panneau perforé fixé au mur, au-dessus d'un établi en bois vide. « Have been hung » décrit l'état final des outils suspendus. C'est la bonne réponse.",
+    "distractorExplanations": {
+      "A": "Faux : l'établi est vide, et non encombré de matériel.",
+      "B": "Piège du passif progressif, très subtil au niveau 950 : le lieu (pegboard) et le verbe (hang) sont corrects, mais « are being hung » suppose qu'une personne accroche les outils en ce moment. La scène ne contient personne.",
+      "C": "Faux sur le lieu : les clés sont accrochées au panneau mural, pas rangées dans une boîte à outils.",
+      "D": "Bonne réponse : le passif parfait « have been hung on a wall » décrit l'état des outils suspendus au panneau mural."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "male",
+        "accent": "UK",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "female",
+        "accent": "CA",
+        "text": "A. A workbench is cluttered with equipment.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "female",
+        "accent": "CA",
+        "text": "B. Some tools are being hung on a pegboard.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "female",
+        "accent": "CA",
+        "text": "C. Some wrenches have been placed in a toolbox.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "female",
+        "accent": "CA",
+        "text": "D. Some hand tools have been hung on a wall.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t25",
+    "reservedMockSlot": null,
+    "difficulty": 950,
+    "category": "photo_state",
+    "trapType": "passive_state_trap",
+    "accent": "US",
+    "imageUrl": "/images/part1/p1-t25.svg",
+    "imageAltFr": "Des panneaux solaires sont installés en rangées inclinées sur le toit plat d'un immeuble.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Some solar panels are being installed on a rooftop."
+      },
+      {
+        "key": "B",
+        "text": "A worker is climbing onto a gravel roof."
+      },
+      {
+        "key": "C",
+        "text": "Rows of solar panels have been mounted at an angle."
+      },
+      {
+        "key": "D",
+        "text": "Some solar panels are stacked in a pile on the ground."
+      }
+    ],
+    "correctOption": "C",
+    "explanationFr": "La photo montre des rangées de panneaux solaires déjà fixés et inclinés sur un toit plat couvert de gravier. Le passif au present perfect « have been mounted » décrit cet état final, ce qui correspond à l'image.",
+    "distractorExplanations": {
+      "A": "Piège du passif progressif : « are being installed » suppose que quelqu'un est en train de les installer. Il n'y a personne sur la photo et les panneaux sont déjà en place.",
+      "B": "Il n'y a aucune personne sur la photo, donc aucun ouvrier en train de monter sur le toit.",
+      "C": "Bonne réponse : les panneaux sont en rangées, inclinés et déjà fixés, ce qui est un état et non une action.",
+      "D": "Les panneaux sont montés sur le toit, pas empilés au sol."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "female",
+        "accent": "AU",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "male",
+        "accent": "US",
+        "text": "A. Some solar panels are being installed on a rooftop.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "male",
+        "accent": "US",
+        "text": "B. A worker is climbing onto a gravel roof.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "male",
+        "accent": "US",
+        "text": "C. Rows of solar panels have been mounted at an angle.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "male",
+        "accent": "US",
+        "text": "D. Some solar panels are stacked in a pile on the ground.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t26",
+    "reservedMockSlot": null,
+    "difficulty": 950,
+    "category": "photo_state",
+    "trapType": "passive_state_trap",
+    "accent": "AU",
+    "imageUrl": "/images/part1/p1-t26.svg",
+    "imageAltFr": "Des manteaux et des vestes sont suspendus sur des cintres dans un portant vide de clients.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Some jackets are being hung on hangers."
+      },
+      {
+        "key": "B",
+        "text": "Some garments are hanging from a rack."
+      },
+      {
+        "key": "C",
+        "text": "A shopper is trying on a coat."
+      },
+      {
+        "key": "D",
+        "text": "Clothing has been folded and stacked on shelves."
+      }
+    ],
+    "correctOption": "B",
+    "explanationFr": "Les manteaux et les vestes sont suspendus à des cintres en bois sur un portant métallique. « Are hanging » décrit cette position statique, qui est exactement ce que montre la photo.",
+    "distractorExplanations": {
+      "A": "Piège du passif progressif : « are being hung » implique que quelqu'un accroche les vêtements en ce moment. La boutique est vide et les vêtements sont déjà accrochés.",
+      "B": "Bonne réponse : les vêtements sont suspendus au portant. C'est un état visible et aucune action n'est en cours.",
+      "C": "Il n'y a aucun client sur la photo, donc personne n'essaie de manteau.",
+      "D": "Les vêtements sont sur des cintres et non pliés sur des étagères. Le passif d'état est bien formé, mais la position est fausse."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "male",
+        "accent": "UK",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "A. Some jackets are being hung on hangers.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "B. Some garments are hanging from a rack.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "C. A shopper is trying on a coat.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "female",
+        "accent": "AU",
+        "text": "D. Clothing has been folded and stacked on shelves.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t27",
+    "reservedMockSlot": null,
+    "difficulty": 600,
+    "category": "photo_action",
+    "trapType": "action_mismatch",
+    "accent": "UK",
+    "imageUrl": "/images/part1/p1-t27.svg",
+    "imageAltFr": "Une présentatrice debout près d'un écran de projection montre un graphique à barres.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "A woman is writing on a whiteboard."
+      },
+      {
+        "key": "B",
+        "text": "A woman is turning off a projector."
+      },
+      {
+        "key": "C",
+        "text": "Some people are seated in an audience."
+      },
+      {
+        "key": "D",
+        "text": "A woman is gesturing toward a chart."
+      }
+    ],
+    "correctOption": "D",
+    "explanationFr": "La femme en tailleur sombre se tient à côté de l'écran de projection. Elle fait un geste de la main droite vers le graphique en barres. « Is gesturing toward a chart » décrit précisément cette action.",
+    "distractorExplanations": {
+      "A": "Elle n'écrit pas et il n'y a pas de tableau blanc. Il s'agit d'un écran de projection.",
+      "B": "Elle ne manipule pas le projecteur. L'écran est allumé et affiche un graphique.",
+      "C": "Une seule personne est visible sur la photo. Aucun public n'apparaît.",
+      "D": "Bonne réponse : elle désigne le graphique de la main droite."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "male",
+        "accent": "US",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "female",
+        "accent": "UK",
+        "text": "A. A woman is writing on a whiteboard.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "female",
+        "accent": "UK",
+        "text": "B. A woman is turning off a projector.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "female",
+        "accent": "UK",
+        "text": "C. Some people are seated in an audience.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "female",
+        "accent": "UK",
+        "text": "D. A woman is gesturing toward a chart.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t28",
+    "reservedMockSlot": null,
+    "difficulty": 750,
+    "category": "photo_action",
+    "trapType": "similar_action_trap",
+    "accent": "CA",
+    "imageUrl": "/images/part1/p1-t28.svg",
+    "imageAltFr": "Un employé verse du café d'une cafetière en verre dans une tasse sur un comptoir de salle de pause.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "A man is pouring a beverage into a mug."
+      },
+      {
+        "key": "B",
+        "text": "A man is rinsing a glass carafe in a sink."
+      },
+      {
+        "key": "C",
+        "text": "A man is sipping from a white mug."
+      },
+      {
+        "key": "D",
+        "text": "A man is wiping down the counter."
+      }
+    ],
+    "correctOption": "A",
+    "explanationFr": "L'homme verse du café d'une carafe en verre dans une tasse blanche posée sur le comptoir. « Is pouring a beverage into a mug » décrit l'action avec un terme général (beverage), un procédé typique du TOEIC.",
+    "distractorExplanations": {
+      "A": "Bonne réponse : il verse une boisson (le café) dans la tasse.",
+      "B": "La carafe est bien visible, mais il ne la rince pas. Il s'en sert pour verser le café, et aucun évier n'est mentionné.",
+      "C": "Piège de l'objet partagé : la tasse est sur le comptoir, il ne boit pas dedans.",
+      "D": "Le comptoir est visible, mais il ne le nettoie pas."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "female",
+        "accent": "AU",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "male",
+        "accent": "CA",
+        "text": "A. A man is pouring a beverage into a mug.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "male",
+        "accent": "CA",
+        "text": "B. A man is rinsing a glass carafe in a sink.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "male",
+        "accent": "CA",
+        "text": "C. A man is sipping from a white mug.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "male",
+        "accent": "CA",
+        "text": "D. A man is wiping down the counter.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t29",
+    "reservedMockSlot": null,
+    "difficulty": 900,
+    "category": "photo_state",
+    "trapType": "passive_state_trap",
+    "accent": "US",
+    "imageUrl": "/images/part1/p1-t29.svg",
+    "imageAltFr": "Des lampes suspendues éclairent des tables de bibliothèque vides avec des chaises rangées.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Some chairs are being pushed under the tables."
+      },
+      {
+        "key": "B",
+        "text": "Some books are piled on the study tables."
+      },
+      {
+        "key": "C",
+        "text": "Chairs have been tucked neatly under the tables."
+      },
+      {
+        "key": "D",
+        "text": "Students are studying at long wooden tables."
+      }
+    ],
+    "correctOption": "C",
+    "explanationFr": "Dans la bibliothèque vide, les chaises sont rangées sous les longues tables en bois. Le present perfect passif « have been tucked » décrit cet état final.",
+    "distractorExplanations": {
+      "A": "Piège du passif progressif : « are being pushed » suppose que quelqu'un est en train de ranger les chaises. La bibliothèque est vide et les chaises sont déjà en place.",
+      "B": "Aucun livre n'apparaît sur les tables. Elles sont vides.",
+      "C": "Bonne réponse : les chaises sont déjà rangées sous les tables, ce qui est un état.",
+      "D": "La bibliothèque est vide. Il n'y a aucun étudiant."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "male",
+        "accent": "UK",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "female",
+        "accent": "US",
+        "text": "A. Some chairs are being pushed under the tables.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "female",
+        "accent": "US",
+        "text": "B. Some books are piled on the study tables.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "female",
+        "accent": "US",
+        "text": "C. Chairs have been tucked neatly under the tables.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "female",
+        "accent": "US",
+        "text": "D. Students are studying at long wooden tables.",
+        "pauseAfterMs": 0
+      }
+    ]
+  },
+  {
+    "externalId": "p1-t30",
+    "reservedMockSlot": null,
+    "difficulty": 950,
+    "category": "photo_state",
+    "trapType": "passive_state_trap",
+    "accent": "UK",
+    "imageUrl": "/images/part1/p1-t30.svg",
+    "imageAltFr": "Des cônes de signalisation orange sont alignés le long d'une voie de route fermée pour travaux, sans ouvrier.",
+    "prompt": "Listen to the four statements and select the one that best describes the picture.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Traffic cones are being placed on the street."
+      },
+      {
+        "key": "B",
+        "text": "A barricade has been knocked over onto the sidewalk."
+      },
+      {
+        "key": "C",
+        "text": "Vehicles are parked in a row along the street."
+      },
+      {
+        "key": "D",
+        "text": "A row of traffic cones has been set up along the road."
+      }
+    ],
+    "correctOption": "D",
+    "explanationFr": "Une rangée de cônes orange à bandes réfléchissantes blanches est disposée le long de la chaussée, à côté d'une barrière jaune. Le present perfect passif « has been set up » décrit cet état. Le sujet « A row » est singulier, d'où « has ».",
+    "distractorExplanations": {
+      "A": "Piège du passif progressif : « are being placed » implique que quelqu'un pose les cônes en ce moment. La rue est vide et les cônes sont déjà en place.",
+      "B": "La barrière jaune est debout à côté des cônes. Elle n'est pas renversée sur le trottoir.",
+      "C": "La rue est vide. Aucun véhicule n'est garé.",
+      "D": "Bonne réponse : les cônes ont déjà été disposés en rangée le long de la route, ce qui est un état."
+    },
+    "audioScript": [
+      {
+        "speaker": "Narrator",
+        "gender": "female",
+        "accent": "AU",
+        "text": "Look at the picture.",
+        "pauseAfterMs": 700
+      },
+      {
+        "speaker": "Statement (A)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "A. Traffic cones are being placed on the street.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (B)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "B. A barricade has been knocked over onto the sidewalk.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (C)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "C. Vehicles are parked in a row along the street.",
+        "pauseAfterMs": 800
+      },
+      {
+        "speaker": "Statement (D)",
+        "gender": "male",
+        "accent": "UK",
+        "text": "D. A row of traffic cones has been set up along the road.",
+        "pauseAfterMs": 0
+      }
+    ]
+  }
+]
