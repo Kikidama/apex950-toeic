@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.09" />
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" />
+  
+      <rect x="0" y="260" width="800" height="240" fill="#38bdf8"/>
+      <!-- Wooden pier -->
+      <rect x="0" y="385" width="800" height="45" fill="#92400e"/>
+      <!-- 3 Moored sailboats -->
+      
+        <line x1="165" y1="95" x2="165" y2="335" stroke="#475569" stroke-width="6"/>
+        <polygon points="100,335 230,335 211,372 119,372" fill="#ffffff" stroke="#1e3a8a" stroke-width="3"/>
+        <line x1="165" y1="372" x2="165" y2="395" stroke="#78350f" stroke-width="4"/>
+        <line x1="400" y1="95" x2="400" y2="335" stroke="#475569" stroke-width="6"/>
+        <polygon points="335,335 465,335 446,372 354,372" fill="#ffffff" stroke="#1e3a8a" stroke-width="3"/>
+        <line x1="400" y1="372" x2="400" y2="395" stroke="#78350f" stroke-width="4"/>
+        <line x1="635" y1="95" x2="635" y2="335" stroke="#475569" stroke-width="6"/>
+        <polygon points="570,335 700,335 681,372 589,372" fill="#ffffff" stroke="#1e3a8a" stroke-width="3"/>
+        <line x1="635" y1="372" x2="635" y2="395" stroke="#78350f" stroke-width="4"/>
+    
+</svg>

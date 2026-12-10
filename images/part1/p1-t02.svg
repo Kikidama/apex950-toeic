@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.09" />
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" />
+  
+      <rect x="0" y="370" width="800" height="130" fill="#cbd5e1"/>
+      <rect x="60" y="160" width="680" height="12" fill="#475569"/>
+      <rect x="60" y="265" width="680" height="10" fill="#475569"/>
+      <rect x="90" y="160" width="8" height="210" fill="#64748b"/><rect x="190" y="160" width="8" height="210" fill="#64748b"/><rect x="290" y="160" width="8" height="210" fill="#64748b"/><rect x="390" y="160" width="8" height="210" fill="#64748b"/><rect x="490" y="160" width="8" height="210" fill="#64748b"/><rect x="590" y="160" width="8" height="210" fill="#64748b"/><rect x="690" y="160" width="8" height="210" fill="#64748b"/>
+      <!-- Woman -->
+      <circle cx="315" cy="142" r="28" fill="#f1c27d"/>
+      <path d="M286 138 Q315 102 346 140 L340 168 L290 168 Z" fill="#78350f"/>
+      <rect x="280" y="176" width="70" height="118" rx="14" fill="#2563eb"/>
+      <rect x="288" y="294" width="24" height="120" rx="8" fill="#1e293b"/>
+      <rect x="320" y="294" width="24" height="120" rx="8" fill="#1e293b"/>
+      <!-- Watering can + water drops -->
+      <path d="M342 215 L418 258" stroke="#2563eb" stroke-width="18" stroke-linecap="round"/>
+      <rect x="406" y="244" width="64" height="46" rx="8" fill="#16a34a" stroke="#15803d" stroke-width="3"/>
+      <line x1="470" y1="264" x2="515" y2="288" stroke="#16a34a" stroke-width="10" stroke-linecap="round"/>
+      <line x1="518" y1="292" x2="532" y2="330" stroke="#38bdf8" stroke-width="4" stroke-dasharray="5 5"/>
+      <!-- Potted plant -->
+      <polygon points="505,340 585,340 572,415 518,415" fill="#c2410c"/>
+      <ellipse cx="545" cy="316" rx="22" ry="30" fill="#22c55e"/>
+      <ellipse cx="520" cy="326" rx="18" ry="24" transform="rotate(-25 520 326)" fill="#16a34a"/>
+      <ellipse cx="570" cy="326" rx="18" ry="24" transform="rotate(25 570 326)" fill="#16a34a"/>
+    
+</svg>

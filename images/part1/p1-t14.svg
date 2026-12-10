@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.09" />
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" />
+  
+      <rect x="0" y="375" width="800" height="125" fill="#b45309"/>
+      <!-- Music stand center -->
+      <rect x="372" y="235" width="56" height="42" rx="3" fill="#1e293b"/>
+      <rect x="380" y="242" width="40" height="28" fill="#ffffff"/>
+      <rect x="397" y="277" width="6" height="120" fill="#1e293b"/>
+      <!-- Violinist left -->
+      <circle cx="245" cy="175" r="27" fill="#f1c27d"/>
+      <rect x="210" y="208" width="70" height="110" rx="14" fill="#1e293b"/>
+      <ellipse cx="298" cy="222" rx="34" ry="14" transform="rotate(-15 298 222)" fill="#92400e"/>
+      <line x1="278" y1="192" x2="328" y2="262" stroke="#78350f" stroke-width="4"/>
+      <!-- Cellist right -->
+      <circle cx="555" cy="172" r="27" fill="#e0ac69"/>
+      <rect x="520" y="205" width="70" height="112" rx="14" fill="#0f172a"/>
+      <ellipse cx="525" cy="298" rx="28" ry="52" fill="#b45309" stroke="#78350f" stroke-width="3"/>
+      <line x1="485" y1="285" x2="575" y2="305" stroke="#78350f" stroke-width="4"/>
+    
+</svg>

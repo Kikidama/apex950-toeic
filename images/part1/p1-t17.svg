@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.09" />
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" />
+  <rect x="0" y="390" width="800" height="110" fill="#e2e8f0"/>
+  <!-- Painted stripe on wall -->
+  <rect x="440" y="65" width="220" height="270" fill="#bae6fd"/>
+  <!-- Stepladder -->
+  <line x1="250" y1="425" x2="310" y2="215" stroke="#92400e" stroke-width="10"/>
+  <line x1="370" y1="425" x2="310" y2="215" stroke="#92400e" stroke-width="10"/>
+  <line x1="274" y1="340" x2="346" y2="340" stroke="#78350f" stroke-width="8"/>
+  <line x1="288" y1="280" x2="332" y2="280" stroke="#78350f" stroke-width="8"/>
+  <!-- Painter on ladder -->
+  <circle cx="318" cy="128" r="25" fill="#e0ac69"/>
+  <rect x="288" y="158" width="60" height="92" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="296" y="250" width="20" height="90" rx="6" fill="#475569"/>
+  <rect x="322" y="250" width="20" height="90" rx="6" fill="#475569"/>
+  <path d="M342 180 L414 168" stroke="#f8fafc" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="416" cy="168" r="9" fill="#e0ac69"/>
+  <!-- Paint roller handle + metal frame wire + cylindrical roller -->
+  <rect x="408" y="160" width="22" height="12" rx="4" transform="rotate(-12 419 166)" fill="#0f172a"/>
+  <path d="M428 164 L444 160 L444 128" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="435" y="114" width="24" height="62" rx="8" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/>
+  <!-- Paint bucket on floor -->
+  <rect x="475" y="365" width="54" height="56" rx="5" fill="#94a3b8" stroke="#475569" stroke-width="3"/>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.09" />
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" />
+  
+      <!-- Stainless steel kitchen wall -->
+      <rect x="0" y="0" width="800" height="330" fill="#e2e8f0"/>
+      <line x1="120" y1="85" x2="680" y2="85" stroke="#64748b" stroke-width="6"/>
+      <circle cx="195" cy="145" r="34" fill="#94a3b8" stroke="#475569" stroke-width="4"/>
+      <rect x="191" y="85" width="8" height="30" fill="#475569"/>
+      <circle cx="605" cy="145" r="30" fill="#94a3b8" stroke="#475569" stroke-width="4"/>
+      <rect x="601" y="85" width="8" height="32" fill="#475569"/>
+      <!-- Chef -->
+      <path d="M358 112 C345 78 375 62 400 72 C425 62 455 78 442 112 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>
+      <rect x="364" y="108" width="72" height="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+      <circle cx="400" cy="160" r="30" fill="#f1c27d"/>
+      <path d="M350 198 Q400 185 450 198 L465 340 L335 340 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>
+      <!-- Arms slicing -->
+      <path d="M355 230 L345 310" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/>
+      <path d="M445 230 L452 308" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/>
+      <!-- Steel counter -->
+      <rect x="80" y="330" width="640" height="170" fill="#cbd5e1" stroke="#94a3b8" stroke-width="4"/>
+      <!-- Wooden cutting board -->
+      <rect x="275" y="316" width="250" height="28" rx="6" fill="#d97706" filter="url(#sh)"/>
+      <!-- Carrots & slices -->
+      <rect x="315" y="308" width="75" height="14" rx="7" fill="#f97316"/>
+      <circle cx="405" cy="315" r="7" fill="#f97316"/>
+      <circle cx="422" cy="315" r="7" fill="#f97316"/>
+      <circle cx="439" cy="315" r="7" fill="#f97316"/>
+      <!-- Knife -->
+      <polygon points="445,295 402,315 445,318" fill="#64748b"/>
+      <rect x="445" y="300" width="34" height="12" rx="4" fill="#1e293b"/>
+    
+</svg>

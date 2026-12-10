@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.09" />
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" />
+  
+      <rect x="0" y="385" width="800" height="115" fill="#e2e8f0"/>
+      <!-- Photocopier -->
+      <rect x="385" y="210" width="235" height="215" rx="10" fill="#cbd5e1" stroke="#64748b" stroke-width="4" filter="url(#sh)"/>
+      <rect x="405" y="265" width="195" height="60" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+      <rect x="405" y="340" width="195" height="60" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+      <!-- Open lid tilted up -->
+      <polygon points="385,210 615,210 565,120 395,120" fill="#94a3b8" stroke="#475569" stroke-width="4"/>
+      <!-- Glass scanner bed -->
+      <rect x="410" y="198" width="175" height="12" fill="#38bdf8"/>
+      <!-- White document with visible text lines being placed onto scanner glass -->
+      <polygon points="362,184 446,180 460,202 374,206" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+      <line x1="378" y1="190" x2="436" y2="187" stroke="#64748b" stroke-width="2"/>
+      <line x1="382" y1="197" x2="442" y2="194" stroke="#94a3b8" stroke-width="2"/>
+      <!-- Woman standing -->
+      <circle cx="275" cy="145" r="30" fill="#f1c27d"/>
+      <path d="M245 140 Q275 102 308 145 L302 175 L248 175 Z" fill="#475569"/>
+      <path d="M240 182 Q275 174 310 182 L322 305 L228 305 Z" fill="#0f766e"/>
+      <rect x="242" y="305" width="26" height="125" rx="8" fill="#1e293b"/>
+      <rect x="280" y="305" width="26" height="125" rx="8" fill="#1e293b"/>
+      <!-- Arms: one lifting lid, one holding paper -->
+      <path d="M300 202 L385 152" stroke="#0f766e" stroke-width="18" stroke-linecap="round"/>
+      <path d="M305 224 L375 196" stroke="#0f766e" stroke-width="18" stroke-linecap="round"/>
+    
+</svg>

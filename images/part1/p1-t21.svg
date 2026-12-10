@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.09" />
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" />
+  
+      <rect x="0" y="340" width="800" height="160" fill="#cbd5e1"/>
+      <rect x="85" y="310" width="630" height="32" rx="5" fill="#94a3b8" filter="url(#sh)"/>
+      <!-- Stacks of white plates -->
+      <ellipse cx="160" cy="306" rx="46" ry="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><ellipse cx="160" cy="292" rx="46" ry="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><ellipse cx="160" cy="278" rx="46" ry="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><ellipse cx="160" cy="264" rx="46" ry="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><ellipse cx="160" cy="250" rx="46" ry="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><ellipse cx="280" cy="306" rx="46" ry="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><ellipse cx="280" cy="292" rx="46" ry="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><ellipse cx="280" cy="278" rx="46" ry="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><ellipse cx="280" cy="264" rx="46" ry="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><ellipse cx="280" cy="250" rx="46" ry="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+      <!-- Mugs -->
+      <rect x="385" y="268" width="38" height="42" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><rect x="440" y="268" width="38" height="42" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><rect x="495" y="268" width="38" height="42" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+      <!-- Silver coffee urn -->
+      <rect x="575" y="190" width="90" height="120" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="4"/>
+      <rect x="595" y="176" width="50" height="14" rx="4" fill="#475569"/>
+    
+</svg>

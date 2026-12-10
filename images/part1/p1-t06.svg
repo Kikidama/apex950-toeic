@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.09" />
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" />
+  
+      <rect x="0" y="345" width="800" height="155" fill="#d6d3d1"/>
+      <!-- 3 Framed paintings hung in a row -->
+      
+        <rect x="140" y="95" width="130" height="155" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="8" filter="url(#sh)"/>
+        <rect x="154" y="110" width="102" height="125" fill="#bfdbfe"/>
+        <circle cx="205" cy="168" r="28" fill="#2563eb" opacity="0.8"/>
+        <rect x="335" y="95" width="130" height="155" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="8" filter="url(#sh)"/>
+        <rect x="349" y="110" width="102" height="125" fill="#fde68a"/>
+        <circle cx="400" cy="168" r="28" fill="#d97706" opacity="0.8"/>
+        <rect x="530" y="95" width="130" height="155" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="8" filter="url(#sh)"/>
+        <rect x="544" y="110" width="102" height="125" fill="#bbf7d0"/>
+        <circle cx="595" cy="168" r="28" fill="#0f766e" opacity="0.8"/>
+      <!-- Empty gallery bench -->
+      <rect x="275" y="345" width="250" height="24" rx="5" fill="#92400e" filter="url(#sh)"/>
+      <rect x="300" y="369" width="22" height="62" fill="#78350f"/>
+      <rect x="478" y="369" width="22" height="62" fill="#78350f"/>
+    
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.09" />
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" />
+  
+      <rect x="0" y="390" width="800" height="110" fill="#f1f5f9"/>
+      <rect x="85" y="70" width="250" height="16" fill="#cbd5e1"/>
+      <rect x="85" y="125" width="250" height="16" fill="#cbd5e1"/>
+      <!-- Pharmacist -->
+      <circle cx="245" cy="175" r="28" fill="#e0ac69"/>
+      <rect x="210" y="208" width="70" height="95" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>
+      <path d="M276 235 L350 245" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/>
+      <!-- Medicine bottle -->
+      <rect x="348" y="226" width="22" height="36" rx="4" fill="#f97316" stroke="#c2410c" stroke-width="2"/>
+      <rect x="350" y="218" width="18" height="9" rx="2" fill="#ffffff"/>
+      <!-- Counter -->
+      <rect x="100" y="295" width="320" height="125" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+      <!-- Customer -->
+      <circle cx="535" cy="162" r="28" fill="#f1c27d"/>
+      <path d="M505 158 Q535 122 565 160 L560 188 L510 188 Z" fill="#7c2d12"/>
+      <rect x="500" y="196" width="70" height="118" rx="14" fill="#0f766e"/>
+      <rect x="508" y="314" width="24" height="110" rx="8" fill="#1e293b"/>
+      <rect x="540" y="314" width="24" height="110" rx="8" fill="#1e293b"/>
+    
+</svg>

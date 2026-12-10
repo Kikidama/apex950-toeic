@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.09" />
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" />
+  
+      <rect x="0" y="290" width="800" height="210" fill="#94a3b8"/>
+      
+        <polygon points="100,295 270,295 295,215 125,215" fill="#1e3a8a" stroke="#e2e8f0" stroke-width="4"/>
+        <line x1="185" y1="215" x2="185" y2="295" stroke="#60a5fa" stroke-width="2"/>
+        <polygon points="85,415 255,415 280,335 110,335" fill="#1e40af" stroke="#e2e8f0" stroke-width="4"/>
+        <polygon points="310,295 480,295 505,215 335,215" fill="#1e3a8a" stroke="#e2e8f0" stroke-width="4"/>
+        <line x1="395" y1="215" x2="395" y2="295" stroke="#60a5fa" stroke-width="2"/>
+        <polygon points="295,415 465,415 490,335 320,335" fill="#1e40af" stroke="#e2e8f0" stroke-width="4"/>
+        <polygon points="520,295 690,295 715,215 545,215" fill="#1e3a8a" stroke="#e2e8f0" stroke-width="4"/>
+        <line x1="605" y1="215" x2="605" y2="295" stroke="#60a5fa" stroke-width="2"/>
+        <polygon points="505,415 675,415 700,335 530,335" fill="#1e40af" stroke="#e2e8f0" stroke-width="4"/>
+    
+</svg>
