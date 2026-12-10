@@ -49,10 +49,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { bank, state } = useBankAndState();
 
   const [darkMode, setDarkMode] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [goalModalOpen, setGoalModalOpen] = useState(false);
   const [syncNotice, setSyncNotice] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const needsGoalOnboarding = hydrated && !state.profile.goalConfigured;
 
   const targetProfile = useMemo(
     () => getTargetProfile(state.profile.targetScore),
@@ -161,6 +164,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     setDarkMode(document.documentElement.classList.contains("dark"));
+    setHydrated(true);
   }, []);
 
   useEffect(() => {
@@ -214,6 +218,39 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     } catch (err) {
       flashNotice(err instanceof Error ? err.message : "Fichier JSON invalide.");
     }
+  }
+
+  if (!hydrated) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#f5f7fb] dark:bg-[#0b1120] text-sm text-slate-500">
+        Chargement d&apos;Apex TOEIC...
+      </div>
+    );
+  }
+
+  if (needsGoalOnboarding) {
+    return (
+      <div className="min-h-screen bg-[#f5f7fb] dark:bg-[#0b1120] text-slate-900 dark:text-slate-100">
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="application/json,.json"
+          className="hidden"
+          onChange={handleFileSelected}
+        />
+        <TargetGoalModal
+          currentScore={stats.targetScore}
+          mandatory
+          onImportClick={handleImportClick}
+          onSaved={(nextScore) => {
+            const tp = getTargetProfile(nextScore);
+            flashNotice(
+              `Bienvenue ! Objectif défini : ${tp.targetScore}/990 (${tp.cefr}) · palier ${tp.tierRangeLabel}, seuil ${tp.adaptiveThresholdPct} %, cadence Part 5 ≤ ${tp.part5TargetSec} s.`
+            );
+          }}
+        />
+      </div>
+    );
   }
 
   if (isExerciseScreen) {
@@ -582,15 +619,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </footer>
       </div>
 
-      {/* Modale de personnalisation de l'objectif TOEIC */}
-      {goalModalOpen && (
+      {/* Onboarding obligatoire (tant que l'objectif n'a pas été défini) OU modale d'édition */}
+      {(needsGoalOnboarding || goalModalOpen) && (
         <TargetGoalModal
           currentScore={stats.targetScore}
-          onClose={() => setGoalModalOpen(false)}
+          mandatory={needsGoalOnboarding}
+          onClose={needsGoalOnboarding ? undefined : () => setGoalModalOpen(false)}
+          onImportClick={needsGoalOnboarding ? handleImportClick : undefined}
           onSaved={(nextScore) => {
             const tp = getTargetProfile(nextScore);
             flashNotice(
-              `Objectif mis à jour : ${tp.targetScore}/990 (${tp.cefr}) · palier ${tp.tierRangeLabel}, seuil ${tp.adaptiveThresholdPct} %, cadence Part 5 ≤ ${tp.part5TargetSec} s.`
+              `Objectif défini : ${tp.targetScore}/990 (${tp.cefr}) · palier ${tp.tierRangeLabel}, seuil ${tp.adaptiveThresholdPct} %, cadence Part 5 ≤ ${tp.part5TargetSec} s.`
             );
           }}
         />

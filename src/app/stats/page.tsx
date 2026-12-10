@@ -331,7 +331,7 @@ export default function StatsPage() {
             Réinitialiser ma progression locale
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Efface uniquement tes tentatives, sessions et cartes SRS dans ce navigateur (ton objectif {targetProfile.targetScore} et les 3 tests blancs restent conservés).
+            Efface tes tentatives, sessions, cartes SRS et réaffiche le choix d&apos;objectif au démarrage (les 3 tests blancs restent intacts).
           </p>
         </div>
         {confirmReset ? (

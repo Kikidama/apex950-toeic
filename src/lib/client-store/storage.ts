@@ -9,10 +9,11 @@ import type { SerializedQuestion, SerializedQuestionGroup } from "@/lib/serializ
 import type { StaticBank, StaticBankGroup, StaticBankQuestion } from "./bank";
 import { clampTargetScore, getTargetProfile } from "@/lib/toeic/target-profile";
 
-export const STORAGE_KEY = "apex950_toeic_state_v1";
+export const STORAGE_KEY = "apex950_toeic_state_v2";
 
 export interface LocalUserProfile {
   targetScore: number;
+  goalConfigured: boolean;
   adaptiveThreshold: number;
   adaptiveMinAttempts: number;
   diagnosticCompletedAt: string | null;
@@ -114,6 +115,7 @@ export function createEmptyState(): LocalAppState {
     updatedAt: new Date().toISOString(),
     profile: {
       targetScore: 950,
+      goalConfigured: false,
       adaptiveThreshold: 0.85,
       adaptiveMinAttempts: 10,
       diagnosticCompletedAt: null,
@@ -159,7 +161,15 @@ export function readLocalState(): LocalAppState {
   if (typeof window === "undefined") return createEmptyState();
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return createEmptyState();
+    if (!raw) {
+      // Nettoie une éventuelle ancienne clé v1 pour garantir un départ à 0 propre
+      try {
+        window.localStorage.removeItem("apex950_toeic_state_v1");
+      } catch {
+        // ignore
+      }
+      return createEmptyState();
+    }
     const parsed = JSON.parse(raw) as Partial<LocalAppState>;
     const base = createEmptyState();
     return {
@@ -223,7 +233,11 @@ export function importProgressJson(rawText: string): {
   const merged: LocalAppState = {
     version: 1,
     updatedAt: new Date().toISOString(),
-    profile: { ...base.profile, ...(parsed.profile ?? {}) },
+    profile: {
+      ...base.profile,
+      ...(parsed.profile ?? {}),
+      goalConfigured: true,
+    },
     sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
     attempts: Array.isArray(parsed.attempts) ? parsed.attempts : [],
     categoryStats:
@@ -245,18 +259,14 @@ export function importProgressJson(rawText: string): {
 }
 
 export function resetLocalProgress(): void {
-  const prevTarget = readLocalState().profile.targetScore;
-  const fresh = createEmptyState();
-  const tp = getTargetProfile(prevTarget);
-  fresh.profile.targetScore = tp.targetScore;
-  fresh.profile.adaptiveThreshold = tp.adaptiveThreshold;
-  writeLocalState(fresh);
+  writeLocalState(createEmptyState());
 }
 
 export function setLocalTargetScore(rawTargetScore: number): LocalAppState {
   const tp = getTargetProfile(clampTargetScore(rawTargetScore));
   return updateLocalState((draft) => {
     draft.profile.targetScore = tp.targetScore;
+    draft.profile.goalConfigured = true;
     draft.profile.adaptiveThreshold = tp.adaptiveThreshold;
     // Recalcule immédiatement le palier adaptatif de chaque catégorie existante
     for (const [cat, stat] of Object.entries(draft.categoryStats)) {
